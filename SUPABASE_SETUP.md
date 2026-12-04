@@ -36,7 +36,7 @@ With it off, a new account can sign in immediately. With it on, the login page t
 
 The login page has **Forgot password?** (a reset link is emailed; it returns to `login.html` to set a new password) and a **Continue with Google** button. Both return to the login page, so first allow that address:
 
-**Authentication → URL Configuration** → set **Site URL** to your deployed site (e.g. `https://vriddhifilms-studio.netlify.app`) and add the login page to **Redirect URLs**: `https://vriddhifilms-studio.netlify.app/login.html` (add your own domain too if it changes).
+**Authentication → URL Configuration** → set **Site URL** to your deployed site (this assignment's demo: `https://vriddhifilms-studio.vercel.app`) and add the login page to **Redirect URLs**: `https://vriddhifilms-studio.vercel.app/login.html`. Add the `login.html` address of every other host you use too (e.g. the GitHub Pages mirror) — a reset or Google sign-in started on a host that is not allowlisted falls back to the Site URL.
 
 Forgot password then works with no further setup. Google sign-in additionally needs Google's credentials:
 

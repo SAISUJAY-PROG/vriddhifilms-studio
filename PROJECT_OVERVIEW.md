@@ -26,7 +26,7 @@
 
 ## 1. EXECUTIVE SUMMARY
 
-VriddhiFilms Studio is a fully responsive, multi-page website (8 pages, one per section) built for a photo & cinema studio in Shivamogga, Karnataka. It works as a complete digital storefront — showcasing four services (traditional wedding, pre-wedding, Seemantha baby shower, Gruhapravesha house warming), three signature album tiers, an interactive package price estimator, real-work gallery, client testimonials, and a booking portal with confirmation.
+VriddhiFilms Studio is a fully responsive, multi-page website (8 section pages, plus login, owner bookings and a dashboard-only admin — 11 pages total) built for a photo & cinema studio in Shivamogga, Karnataka. It works as a complete digital storefront — showcasing four services (traditional wedding, pre-wedding, Seemantha baby shower, Gruhapravesha house warming), three signature album tiers, an interactive package price estimator, real-work gallery, client testimonials, and a booking portal with confirmation.
 
 The site is built with pure HTML/CSS/JavaScript (no frameworks, no build tools), making it ultra-lightweight, fast-loading, and deployable instantly to Vercel via GitHub — the same pattern as the reference project this submission is modelled on.
 
@@ -72,8 +72,8 @@ vriddhifilms-studio/
     └── VriddhiFilms-Studio-Supabase-Backend.zip ← login.html + admin.html + bookings.html + auth.js + owner.js + supabase-config.js + supabase-schema.sql + SUPABASE_SETUP.md + README.md (unzip together with the Website zip — one site)
 ```
 
-**Total codebase:** ~85 KB of code (11 pages + `auth.js` + `owner.js` + `supabase-config.js` + `style.css` + `script.js` + `vercel.json`) and ~150 KB for the whole submission including docs — zero dependencies, no npm, no build step.
-**File-size rule:** every file in this submission is under 25 KB. One zip of everything is just over 27 KB, so the submission is delivered as 6 separate zips, each under 25 KB (same as the reference submission's multi-zip format).
+**Total codebase:** ~104 KB of code (11 pages + `auth.js` + `owner.js` + `supabase-config.js` + `style.css` + `script.js` + `vercel.json`) and ~195 KB for the whole submission including docs — zero dependencies, no npm, no build step.
+**File-size rule:** every file in this submission is under 25 KB. The submission is delivered as 6 separate zips, each under 25 KB (same as the reference submission's multi-zip format).
 
 ---
 

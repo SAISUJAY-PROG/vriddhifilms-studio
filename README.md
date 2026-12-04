@@ -1,6 +1,6 @@
 # VriddhiFilms Studio — Project Assignment
 
-Multi-page static website (9 pages, one per section, plus a login page and an owner-only bookings page) for VriddhiFilms Studio (photo & cinema studio, Shivamogga, Karnataka), modelled on the AutoShield Pro reference submission.
+Multi-page static website (8 section pages, plus a login page, an owner-only bookings page and a dashboard-only admin page — 11 pages total) for VriddhiFilms Studio (photo & cinema studio, Shivamogga, Karnataka), modelled on the AutoShield Pro reference submission.
 
 ## Run it
 
@@ -35,18 +35,18 @@ This assignment's demo is live at https://vriddhifilms-studio.vercel.app/ (admin
 | `booking.html` | ~5 KB | Booking form + confirmation |
 | `bookings.html` | ~4 KB | Owner-only page: the full bookings table |
 | `login.html` | ~6 KB | Login / sign-up page + My Bookings |
-| `admin.html` | ~5 KB | Admin login + owner dashboard (stats, search, bookings) |
+| `admin.html` | ~4 KB | Admin login + owner dashboard (stats, search, bookings) |
 | `auth.js` | ~20 KB | Supabase Auth: sign up, sign in, bookings, reviews |
-| `owner.js` | ~9 KB | Admin dashboard + Add Review wiring |
+| `owner.js` | ~10 KB | Admin dashboard + Add Review wiring |
 | `supabase-config.js` | ~1 KB | Your Supabase Project URL + anon key — edit this |
 | `style.css` | ~12 KB | All styling (warm dark theme, responsive) |
-| `script.js` | ~8 KB | Estimator, booking, lightbox, nav |
+| `script.js` | ~9 KB | Estimator, booking, lightbox, nav |
 | `vercel.json` | 60 B | Deployment config |
 | `client-requirements/CLIENT_REQUIREMENTS.md` | ~6 KB | Client requirements + acceptance criteria |
 | `TEST_CASE_REPORT.md` | ~17 KB | 95 test cases, all passed |
 | `TEST_CASES_20.md` | ~7 KB | 20 test cases (short version), all passed |
-| `PROMPT_RECORD.md` | ~16 KB | Step-by-step prompt history |
-| `PROJECT_OVERVIEW.md` | ~19 KB | Full project report |
+| `PROMPT_RECORD.md` | ~25 KB | Step-by-step prompt history |
+| `PROJECT_OVERVIEW.md` | ~22 KB | Full project report |
 
 Every file is under 25 KB.
 

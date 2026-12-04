@@ -41,7 +41,7 @@
 
 | TC-ID | Test Case | Expected Result | Actual Result | Status |
 |-------|-----------|-----------------|---------------|--------|
-| TC-01 | Navbar renders with 10 links on every page | Navbar visible on all 9 pages + login; Home, Services, Albums, Gallery, Estimator, Why Us, Reviews, Bookings (owner-only, hidden until the owner signs in), Contact, Login; every href points to a real page or `#contact` | 10 links on every page; all hrefs resolve | ✅ PASS |
+| TC-01 | Navbar renders with 10 links on every page | Navbar visible on all 10 site pages (admin is dashboard-only); Home, Services, Albums, Gallery, Estimator, Why Us, Reviews, Bookings (owner-only, hidden until the owner signs in), Contact, Login; every href points to a real page or `#contact` | 10 links on every page; all hrefs resolve | ✅ PASS |
 | TC-02 | Hamburger opens and closes menu | Click adds `.open` to nav links; second click removes it | Menu opens on click, closes on second click | ✅ PASS |
 
 ---
@@ -108,7 +108,7 @@
 
 | TC-ID | Test Case | Expected Result | Actual Result | Status |
 |-------|-----------|-----------------|---------------|--------|
-| TC-19 | Static checks pass | Every file under 25 KB; HTML parses clean; JS valid; CSS braces balanced and every class defined; submit buttons have visible labels | Largest file 24,986 bytes; 0 HTML errors across 10 pages; `node --check` passes; 136/136 braces; 59/59 classes; 57/57 ids; `.btn.big` sets dark text | ✅ PASS |
+| TC-19 | Static checks pass | Every file under 25 KB; HTML parses clean; JS valid; CSS braces balanced and every class defined; submit buttons have visible labels | Largest file 24,992 bytes; 0 HTML errors across 11 pages; `node --check` passes; 136/136 braces; 59/59 classes; 57/57 ids; `.btn.big` sets dark text | ✅ PASS |
 | TC-20 | Project links present, no JS errors | Sai LinkedIn + GitHub and client LinkedIn in footer on every page; script runs without throwing | All 3 links found on every page; 0 errors in DOM runs | ✅ PASS |
 
 ---

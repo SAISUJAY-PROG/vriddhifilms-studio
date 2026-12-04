@@ -33,7 +33,7 @@
 | Screen sizes (CSS rules) | 320px, 480px, 768px, 1024px, 1440px, 1920px |
 | Hosting | Vercel (CDN, global edge) |
 
-**Note on method:** the site is now 8 separate pages (one per section) plus the login page — see Module 1. The VM's headless Chrome is blocked by a runtime browser policy, so no live visual browser run was possible here. Layout and responsiveness were verified by CSS inspection (media queries, grid rules) plus DOM tests. jsdom cannot navigate between pages, so cross-page links are verified by their `href` values and the booking pre-fill is verified by loading `booking.html?plan=…` directly; the booking login redirect is verified by its sessionStorage effect. All functional behaviour below was executed, not assumed. The Supabase Auth tests (Module 8) ran against a mocked Supabase client (in-memory users + bookings) because no real Supabase project exists yet — the same code paths run against the real client once `supabase-config.js` is filled in. Booking tests TC-21–TC-27 ran in the no-auth fallback mode (auth.js not loaded), which is how the site behaves before Supabase is configured; the auth-gated booking flow is covered by TC-48–TC-54.
+**Note on method:** the site is now 8 section pages plus login, owner bookings and a dashboard-only admin (11 pages total) — see Module 1. The VM's headless Chrome is blocked by a runtime browser policy, so no live visual browser run was possible here. Layout and responsiveness were verified by CSS inspection (media queries, grid rules) plus DOM tests. jsdom cannot navigate between pages, so cross-page links are verified by their `href` values and the booking pre-fill is verified by loading `booking.html?plan=…` directly; the booking login redirect is verified by its sessionStorage effect. All functional behaviour below was executed, not assumed. The Supabase Auth tests (Module 8) ran against a mocked Supabase client (in-memory users + bookings) for repeatability; the same flows were also verified live on 4 Dec 2026 against the real Supabase project (sign-up → sign-in → booking → My Bookings, admin sees all bookings, visitor reviews display in admin). Booking tests TC-21–TC-27 ran in the no-auth fallback mode (auth.js not loaded); the auth-gated booking flow is covered by TC-48–TC-54.
 
 ---
 
@@ -41,12 +41,12 @@
 
 | TC-ID | Test Case | Expected Result | Actual Result | Status |
 |-------|-----------|-----------------|---------------|--------|
-| TC-01 | Navbar renders on every page | `.nav` present on all 11 pages | Present on all 11 pages | ✅ PASS |
+| TC-01 | Navbar renders on every site page | `.nav` present on all 10 site pages (admin is dashboard-only, TC-86) | Present on all 10 site pages | ✅ PASS |
 | TC-02 | Each page has its own section | Home, Services, Albums, Gallery, Estimator, Why Us, Reviews, Booking | Each page has its section id | ✅ PASS |
-| TC-03 | 10 nav links on every page | Home, Services, Albums, Gallery, Estimator, Why Us, Reviews, Bookings (owner-only, hidden until the owner signs in), Contact, Login | 10 links on every page | ✅ PASS |
+| TC-03 | 10 nav links on every site page | Home, Services, Albums, Gallery, Estimator, Why Us, Reviews, Bookings (owner-only, hidden until the owner signs in), Contact, Login | 10 links on every site page (admin excluded — dashboard-only) | ✅ PASS |
 | TC-04 | Active link matches the page | Current page highlighted (Book Now button on booking page) | Active link correct on all 8 pages | ✅ PASS |
 | TC-10 | Every nav href resolves | Each link points to a real page file or `#contact` | All resolve | ✅ PASS |
-| TC-11 | Footer links on every page | Sai LinkedIn + GitHub, client LinkedIn in footer | All 3 links on every page | ✅ PASS |
+| TC-11 | Footer links on every site page | Sai LinkedIn + GitHub, client LinkedIn in footer | All 3 links on every site page (admin footer is dashboard-only) | ✅ PASS |
 | TC-36 | Login page nav matches | 10 links, Login active | 10 links, Login active | ✅ PASS |
 | TC-37 | Home hero CTAs link to pages | "Book Your Date" → booking.html, "View Packages" → services.html | Both hrefs correct | ✅ PASS |
 | TC-39 | Login signed-in view links to booking | "Book Another Date" → booking.html | href correct | ✅ PASS |
