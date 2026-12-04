@@ -266,9 +266,9 @@ This document records every prompt issued by the user during the development of 
 > *"add forgot password and continue with google"*
 
 **AI Actions Taken:**
-1. **Forgot password:** "Forgot password?" link on Sign In opens a reset form; Supabase emails a reset link (`resetPasswordForEmail`) that returns to `login.html` with a recovery session, where a "Set a new password" form saves it (`updateUser`). Needs `login.html` in the project's redirect allowlist (Authentication → URL Configuration)
-2. **Continue with Google:** button on the login page starts Supabase Google OAuth (`signInWithOAuth`), returning to `login.html`. It needs the Google provider switched on in the Supabase dashboard with Google Cloud OAuth credentials (steps in `SUPABASE_SETUP.md` §4); until then the button shows "Google sign-in is not switched on yet" and email sign-in keeps working
-3. Verified: 45/45 interaction + 33/33 auth tests pass (new TC-79–83: UI present, reset view opens, reset requested, Google OAuth started, recovery sets a new password); audit 135/135 braces, 59/59 classes, 56/56 ids. Report grew to 83 cases. Committed and pushed; Netlify redeploys automatically
+1. **Forgot password:** "Forgot password?" on Sign In opens a reset form; Supabase emails a reset link (`resetPasswordForEmail`) returning to `login.html` with a recovery session, where "Set a new password" saves it (`updateUser`). Needs `login.html` in the redirect allowlist (Authentication → URL Configuration)
+2. **Continue with Google:** button starts Supabase Google OAuth (`signInWithOAuth`), returning to `login.html`. Needs the Google provider on in the dashboard with Google Cloud credentials (`SUPABASE_SETUP.md` §4); until then it shows "not switched on yet" and email sign-in keeps working
+3. Verified: 45/45 interaction + 33/33 auth tests pass (new TC-79–83); audit 135/135 braces, 59/59 classes, 56/56 ids. Report grew to 83 cases. Committed and pushed; Netlify redeploys automatically
 
 ---
 
