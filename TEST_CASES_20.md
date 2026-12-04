@@ -24,7 +24,7 @@
 
 | Parameter | Value |
 |-----------|-------|
-| DOM test runner | jsdom 24 on Node.js v24 (40 automated assertions) |
+| DOM test runner | jsdom 24 on Node.js v24 (42 automated assertions) |
 | Static checks | Python HTML parser, CSS brace/class audit, JS `node --check` |
 | Link checks | HTTP HEAD on all 13 Unsplash image URLs (all 200) |
 | Browsers (code target) | Chrome 130+, Firefox 132+, Safari 17+, Edge 130+ |

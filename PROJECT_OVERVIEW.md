@@ -56,7 +56,7 @@ vriddhifilms-studio/
 │
 ├── client-requirements/
 │   └── CLIENT_REQUIREMENTS.md  ← Functional & non-functional requirements
-├── TEST_CASE_REPORT.md     ← 71 test cases across 8 modules
+├── TEST_CASE_REPORT.md     ← 73 test cases across 8 modules
 ├── TEST_CASES_20.md        ← 20 test cases (short version)
 ├── PROMPT_RECORD.md        ← Step-by-step AI prompt history
 ├── PROJECT_OVERVIEW.md     ← This document
@@ -131,6 +131,8 @@ The site has a real backend on Supabase — no server code, no build step:
 | Setup guide | `SUPABASE_SETUP.md` | Create the free project, run the SQL, paste the keys (5 minutes) |
 
 **Auth flow:** sign up (full name + email + password — the name is stored in the user's profile) → the account is created but the user is NOT logged straight in: the form returns to the sign-in page with "Account created! Please sign in" → sign in with just email + password returns a session (stored in the browser) → booking inserts a row with `user_id` = that user → Row Level Security means a user can only insert and read their own rows, even though the anon key is public. Booking a date requires an account: guests are sent to `login.html` and their filled form is restored afterwards. The live project is configured (see `supabase-config.js`) — booking saves to Supabase and the login page shows no setup warning.
+
+**WhatsApp:** after a booking is confirmed, the confirmation shows a "Send booking details on WhatsApp" button. It opens WhatsApp with the booking details pre-filled (ref, name, phone, event, date, slot, place, guests, notes) addressed to the owner's WhatsApp number **+91 97432 74513** — the customer taps it and sends it from their own WhatsApp, so the details (including pre-wedding shoots) reach Harisha directly. Every booking is also stored in the Supabase `bookings` table, which the studio can open in the dashboard (Table Editor). Fully automatic sending (no tap needed) would need the WhatsApp Business API and the studio's Business account — see §13.
 
 ---
 
@@ -344,7 +346,8 @@ In `script.js`, replace the booking `submit` handler's confirmation block with a
 ## 13. FUTURE ENHANCEMENTS
 
 - [ ] Real date-availability calendar
-- [ ] WhatsApp confirmation on booking (WhatsApp Business API)
+- [x] Booking details to the owner's WhatsApp — a "Send booking details on WhatsApp" button on the booking confirmation opens a pre-filled message to +91 97432 74513 (works for every booking, including pre-wedding shoots)
+- [ ] Fully automatic WhatsApp confirmation (WhatsApp Business API — needs the studio's Business account, no tap from the customer)
 - [ ] Admin dashboard to view bookings
 - [ ] Client login / gallery delivery portal
 - [ ] Google Maps embed for studio directions

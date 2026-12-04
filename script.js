@@ -117,6 +117,22 @@
         form.elements['slot'].value + ') is noted. We will confirm availability shortly.' +
         (saved ? ' Saved to your account — see it on the login page.' : '');
       $('okRef').textContent = ref;
+      /* WhatsApp: the booking details go to the owner's number (+91 97432 74513)
+         as a pre-filled message — the customer taps the button and sends it
+         from their own WhatsApp. Works for every booking, including pre-wedding shoots. */
+      var wa = $('waBtn');
+      if (wa) {
+        var lines = ['New booking — VriddhiFilms Studio', 'Ref: ' + ref,
+          'Name: ' + form.elements['name'].value.trim(),
+          'Phone: ' + form.elements['phone'].value.trim(),
+          'Event: ' + form.elements['event'].value,
+          'Date: ' + dateInput.value,
+          'Slot: ' + form.elements['slot'].value];
+        if (form.elements['place'].value) lines.push('Place: ' + form.elements['place'].value);
+        if (form.elements['guests'].value) lines.push('Guests: ' + form.elements['guests'].value);
+        if (form.elements['notes'].value.trim()) lines.push('Notes: ' + form.elements['notes'].value.trim());
+        wa.href = 'https://wa.me/919743274513?text=' + encodeURIComponent(lines.join('\n'));
+      }
       form.hidden = true; $('bookOk').hidden = false;
       $('bookOk').scrollIntoView({ behavior: 'smooth' });
     }

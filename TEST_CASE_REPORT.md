@@ -8,8 +8,8 @@
 **Test Date:** 4 December 2026
 **Tester:** Sai Sujay P (developer) + automated DOM test suite
 **Test Type:** Functional, UI, Responsive (CSS inspection), Integration, Static
-**Total Test Cases:** 71
-**Passed:** 71 | **Failed:** 0
+**Total Test Cases:** 73
+**Passed:** 73 | **Failed:** 0
 
 ---
 
@@ -24,7 +24,7 @@
 
 | Parameter | Value |
 |-----------|-------|
-| DOM test runner | jsdom 24 on Node.js v24 (40 interaction assertions + 26 auth assertions against a mocked Supabase client) |
+| DOM test runner | jsdom 24 on Node.js v24 (42 interaction assertions + 26 auth assertions against a mocked Supabase client) |
 | Static checks | Python HTML parser, CSS brace/class audit, JS `node --check` |
 | Link checks | HTTP HEAD on all 13 Unsplash image URLs (all 200) |
 | Browsers (code target) | Chrome 130+, Firefox 132+, Safari 17+, Edge 130+ |
@@ -103,6 +103,8 @@
 | TC-27 | "Book Another Date" resets | Form re-appears empty | Form reset & shown | ✅ PASS |
 | TC-28 | `?plan=` pre-fills the event | booking.html?plan=Gold Album sets event to "Gold Album" | Event pre-filled | ✅ PASS |
 | TC-29 | "Select Plan" links to booking | Gold Album card links to booking.html?plan=Gold Album | href correct | ✅ PASS |
+| TC-72 | Confirmation has WhatsApp button | "Send booking details on WhatsApp" links to wa.me/919743274513 | Button links to owner's number | ✅ PASS |
+| TC-73 | WhatsApp message carries booking details | Pre-filled message has event, date, name and ref | All details in the message | ✅ PASS |
 
 ---
 
@@ -172,11 +174,11 @@
 | Content | 5 | 5 | 0 |
 | Navigation Behaviour | 6 | 6 | 0 |
 | Price Estimator | 7 | 7 | 0 |
-| Booking Form | 9 | 9 | 0 |
+| Booking Form | 11 | 11 | 0 |
 | Gallery Lightbox | 2 | 2 | 0 |
 | Static Checks | 7 | 7 | 0 |
 | Supabase Auth & Backend | 26 | 26 | 0 |
-| **TOTAL** | **71** | **71** | **0** |
+| **TOTAL** | **73** | **73** | **0** |
 
 ### Overall Result: ✅ ALL TESTS PASSED
 
