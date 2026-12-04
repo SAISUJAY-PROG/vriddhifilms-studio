@@ -26,6 +26,24 @@
     <article class="card rv"><div class="pad"><p class="stars">★★★★★</p><p>“Lighting, 4K candid cuts and drone work were world-class. Every frame captured our genuine emotion.”</p><p class="who">— Dr. Bharath Kumar &amp; Vidya, Bengaluru · Wedding, Oct 2024</p></div></article>
     <article class="card rv"><div class="pad"><p class="stars">★★★★★</p><p>“My Seemantha in Sagar turned out stunning — silk, green bangles and aarti. Photos delivered within 10 days!”</p><p class="who">— Prashanth Nayak &amp; Anitha, Sagar · Seemantha, Dec 2024</p></div></article>
   </div>
+  <div class="grid g3" id="userReviews" hidden></div>
+
+  <div class="auth-box rvbox">
+    <p class="kick">Your Turn</p><h2>Add Your <i>Review</i></h2>
+    <p class="lead">Shot with us recently? Tell other families how it went.</p>
+    <form id="reviewForm" novalidate>
+      <label>Your Name *<input id="rvName" type="text" placeholder="e.g. Priya Sharma"></label>
+      <label>Event &amp; Place<input id="rvMeta" type="text" placeholder="e.g. Wedding, Shivamogga"></label>
+      <label>Your Rating</label>
+      <p class="starpick" id="rvStars">
+        <button type="button" class="starbtn on" data-v="1" aria-label="1 star">★</button><button type="button" class="starbtn on" data-v="2" aria-label="2 stars">★</button><button type="button" class="starbtn on" data-v="3" aria-label="3 stars">★</button><button type="button" class="starbtn on" data-v="4" aria-label="4 stars">★</button><button type="button" class="starbtn on" data-v="5" aria-label="5 stars">★</button>
+      </p>
+      <label>Your Review *<textarea id="rvText" rows="4" placeholder="How was your experience with VriddhiFilms?"></textarea></label>
+      <p class="err" id="rvErr" hidden></p>
+      <p class="okmsg" id="rvOk" hidden></p>
+      <button class="btn big" id="rvBtn" type="submit">Post Review →</button>
+    </form>
+  </div>
 </section>
 
 <footer id="contact">

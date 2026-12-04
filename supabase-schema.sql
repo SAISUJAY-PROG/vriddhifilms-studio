@@ -47,3 +47,21 @@ drop policy if exists "Owner can view all bookings" on public.bookings;
 create policy "Owner can view all bookings"
   on public.bookings for select
   using (auth.jwt() ->> 'email' = 'psaisujay0420@gmail.com');
+
+-- Customer reviews (reviews.html "Add Your Review" form).
+-- Public read + public post so visitors can review without an account;
+-- the website falls back to browser storage until this table exists.
+create table if not exists public.reviews (
+  id bigint generated always as identity primary key,
+  name text not null,
+  meta text,
+  rating int not null default 5 check (rating between 1 and 5),
+  review text not null,
+  created_at timestamptz not null default now()
+);
+alter table public.reviews enable row level security;
+drop policy if exists "Anyone can read reviews" on public.reviews;
+create policy "Anyone can read reviews" on public.reviews for select using (true);
+drop policy if exists "Anyone can post a review" on public.reviews;
+create policy "Anyone can post a review" on public.reviews for insert with check (true);
+grant select, insert on table public.reviews to anon, authenticated;

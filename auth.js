@@ -526,6 +526,96 @@
     getSession().then(render);
   }
 
+  /* reviews page wiring — visitors can add their own review.
+     Reviews go to the Supabase `reviews` table when it exists (see
+     supabase-schema.sql) so everyone sees them; until then they are
+     kept in the visitor's browser (localStorage) and still show. */
+  function initReviewsPage() {
+    var form = document.getElementById('reviewForm');
+    if (!form) return;
+    var grid = document.getElementById('userReviews');
+    var err = document.getElementById('rvErr');
+    var ok = document.getElementById('rvOk');
+    var rating = 5;
+    var starBtns = Array.prototype.slice.call(document.querySelectorAll('#rvStars .starbtn'));
+
+    var esc = function (v) {
+      return String(v == null ? '' : v).replace(/[&<>\"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', "'": '&#39;' }[c];
+      });
+    };
+    function stars(n) {
+      n = Math.max(1, Math.min(5, parseInt(n, 10) || 5));
+      return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
+    }
+    function paintStars() {
+      starBtns.forEach(function (b) { b.classList.toggle('on', parseInt(b.getAttribute('data-v'), 10) <= rating); });
+    }
+    starBtns.forEach(function (b) {
+      b.addEventListener('click', function () { rating = parseInt(b.getAttribute('data-v'), 10); paintStars(); });
+    });
+
+    function localReviews() {
+      try { return JSON.parse(localStorage.getItem('vf_reviews') || '[]'); } catch (e) { return []; }
+    }
+    function render(rows) {
+      if (!rows.length) { grid.hidden = true; grid.innerHTML = ''; return; }
+      grid.hidden = false;
+      grid.innerHTML = rows.map(function (r) {
+        return '<article class="card rv"><div class="pad"><p class="stars">' + stars(r.rating) + '</p><p>“' +
+          esc(r.review) + '”</p><p class="who">— ' + esc(r.name) +
+          (r.meta ? ' · ' + esc(r.meta) : '') + '</p></div></article>';
+      }).join('');
+    }
+    function load() {
+      var c = getClient();
+      if (!c) { render(localReviews()); return; }
+      c.from('reviews').select('*').order('created_at', { ascending: false }).then(function (res) {
+        if (res.error) { render(localReviews()); return; }
+        render(res.data || []);
+      }, function () { render(localReviews()); });
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      err.hidden = true; ok.hidden = true;
+      var row = {
+        name: document.getElementById('rvName').value.trim(),
+        meta: document.getElementById('rvMeta').value.trim(),
+        rating: rating,
+        review: document.getElementById('rvText').value.trim()
+      };
+      if (!row.name || !row.review) {
+        err.textContent = 'Please add your name and your review.';
+        err.hidden = false;
+        return;
+      }
+      function done(shared) {
+        ok.textContent = shared
+          ? 'Thank you! Your review is now live for everyone. 🎉'
+          : 'Thank you! Your review is posted below. 🎉';
+        ok.hidden = false;
+        form.reset();
+        rating = 5; paintStars();
+        load();
+      }
+      function saveLocal() {
+        var rows = localReviews();
+        rows.unshift(row);
+        try { localStorage.setItem('vf_reviews', JSON.stringify(rows)); } catch (e2) { /* private mode */ }
+        done(false);
+      }
+      var c = getClient();
+      if (!c) { saveLocal(); return; }
+      c.from('reviews').insert(row).then(function (res) {
+        if (res.error) saveLocal(); else done(true);
+      }, saveLocal);
+    });
+
+    paintStars();
+    load();
+  }
+
   window.VF_AUTH = {
     configured: configured,
     getSession: getSession,
@@ -543,6 +633,6 @@
   };
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { updateAuthLink(); watchAuth(); initLoginPage(); initBookingsPage(); initAdminPage(); });
-  } else { updateAuthLink(); watchAuth(); initLoginPage(); initBookingsPage(); initAdminPage(); }
+    document.addEventListener('DOMContentLoaded', function () { updateAuthLink(); watchAuth(); initLoginPage(); initBookingsPage(); initAdminPage(); initReviewsPage(); });
+  } else { updateAuthLink(); watchAuth(); initLoginPage(); initBookingsPage(); initAdminPage(); initReviewsPage(); }
 })();
