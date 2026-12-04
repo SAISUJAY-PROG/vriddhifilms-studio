@@ -140,5 +140,8 @@ footer p{color:var(--mut);font-size:.95rem;margin-bottom:.6rem}
 .hero{padding-top:6rem}.card img{height:190px}
 }
 
+.admin-tools{display:flex;gap:.8rem;justify-content:center;align-items:center;flex-wrap:wrap;margin:1.6rem auto 1rem;max-width:1180px}
+.admin-tools input{flex:1;min-width:220px;max-width:420px;padding:.7rem;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--txt);font:inherit}
+
 /* hidden must always hide: author display rules on labels etc. would otherwise beat the browser hidden rule (kept last so it wins the cascade) */
 [hidden]{display:none!important}

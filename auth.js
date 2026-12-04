@@ -404,6 +404,128 @@
     });
   }
 
+  /* admin page wiring — dedicated owner login + dashboard.
+     Only an ADMIN_EMAILS account gets in: a customer account that
+     signs in here is signed straight back out with an error. The
+     dashboard shows booking stats, a search box and the full
+     bookings table (RLS still decides what rows come back). */
+  function initAdminPage() {
+    var form = document.getElementById('adminForm');
+    if (!form) return;
+    var loginBox = document.getElementById('adminLogin');
+    var denied = document.getElementById('adminDenied');
+    var dash = document.getElementById('adminDash');
+    var heading = document.getElementById('adminHeading');
+    var err = document.getElementById('adminErr');
+    var body = document.getElementById('adminBody');
+    var count = document.getElementById('adminCount');
+    var search = document.getElementById('adminSearch');
+    var allRows = [];
+
+    var esc = function (v) {
+      return String(v == null ? '' : v).replace(/[&<>\"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', "'": '&#39;' }[c];
+      });
+    };
+
+    function show(which) {
+      loginBox.hidden = which !== 'login';
+      denied.hidden = which !== 'denied';
+      dash.hidden = which !== 'dash';
+      if (heading) heading.innerHTML = which === 'dash' ? 'Admin <i>Dashboard</i>' : 'Admin <i>Login</i>';
+    }
+
+    function renderRows() {
+      var q = (search.value || '').trim().toLowerCase();
+      var rows = allRows.filter(function (r) {
+        if (!q) return true;
+        return [r.ref, r.name, r.phone, r.email, r.event, r.place].join(' ').toLowerCase().indexOf(q) !== -1;
+      });
+      count.textContent = rows.length + (rows.length === 1 ? ' booking' : ' bookings') +
+        (q ? ' matching "' + search.value.trim() + '"' : ' in total');
+      if (!rows.length) {
+        body.innerHTML = '<tr><td colspan="11" class="muted">' +
+          (allRows.length ? 'No bookings match your search.' : 'No bookings yet — they will appear here as customers book.') + '</td></tr>';
+        return;
+      }
+      body.innerHTML = rows.map(function (r) {
+        return '<tr><td>' + esc(r.ref) + '</td><td>' + esc(r.name) + '</td><td>' + esc(r.phone) +
+          '</td><td>' + esc(r.email) + '</td><td>' + esc(r.event) + '</td><td>' + esc(r.event_date) +
+          '</td><td>' + esc(r.slot) + '</td><td>' + esc(r.place) + '</td><td>' + esc(r.guests) +
+          '</td><td>' + esc(r.notes) + '</td><td>' + esc(String(r.created_at || '').slice(0, 10)) + '</td></tr>';
+      }).join('');
+    }
+
+    function renderStats() {
+      var today = new Date().toISOString().slice(0, 10);
+      var month = today.slice(0, 7);
+      document.getElementById('statTotal').textContent = allRows.length;
+      document.getElementById('statUpcoming').textContent =
+        allRows.filter(function (r) { return String(r.event_date || '') >= today; }).length;
+      document.getElementById('statMonth').textContent =
+        allRows.filter(function (r) { return String(r.created_at || '').slice(0, 7) === month; }).length;
+    }
+
+    function load() {
+      count.textContent = 'Loading bookings…';
+      return getAllBookings().then(function (rows) {
+        allRows = rows;
+        renderStats();
+        renderRows();
+      });
+    }
+
+    function render(session) {
+      if (!session) { show('login'); return; }
+      if (!isAdmin(session.user)) { show('denied'); return; }
+      document.getElementById('adminWho').textContent =
+        (session.user.user_metadata && session.user.user_metadata.full_name) || session.user.email;
+      show('dash');
+      load();
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      err.hidden = true;
+      var email = document.getElementById('adminEmail').value.trim();
+      var pass = document.getElementById('adminPass').value;
+      if (!email || !pass) {
+        err.textContent = 'Enter the admin email and password.';
+        err.hidden = false;
+        return;
+      }
+      signIn(email, pass).then(function (res) {
+        if (res.error) {
+          err.textContent = res.error;
+          err.hidden = false;
+          return;
+        }
+        getSession().then(function (session) {
+          if (!session || !isAdmin(session.user)) {
+            signOut().then(function () {
+              err.textContent = 'This account is not an admin account.';
+              err.hidden = false;
+              show('login');
+            });
+            return;
+          }
+          render(session);
+        });
+      });
+    });
+
+    search.addEventListener('input', renderRows);
+    document.getElementById('adminRefresh').addEventListener('click', load);
+    document.getElementById('adminLogout').addEventListener('click', function () {
+      signOut().then(function () { allRows = []; show('login'); });
+    });
+    document.getElementById('adminDeniedOut').addEventListener('click', function () {
+      signOut().then(function () { show('login'); });
+    });
+
+    getSession().then(render);
+  }
+
   window.VF_AUTH = {
     configured: configured,
     getSession: getSession,
@@ -421,6 +543,6 @@
   };
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { updateAuthLink(); watchAuth(); initLoginPage(); initBookingsPage(); });
-  } else { updateAuthLink(); watchAuth(); initLoginPage(); initBookingsPage(); }
+    document.addEventListener('DOMContentLoaded', function () { updateAuthLink(); watchAuth(); initLoginPage(); initBookingsPage(); initAdminPage(); });
+  } else { updateAuthLink(); watchAuth(); initLoginPage(); initBookingsPage(); initAdminPage(); }
 })();
