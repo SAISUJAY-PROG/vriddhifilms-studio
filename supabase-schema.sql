@@ -38,3 +38,12 @@ create policy "Users can view their own bookings"
 -- RLS still decides who sees what: anonymous users get nothing, because
 -- auth.uid() is null for them and both policies above fail.
 grant select, insert on table public.bookings to authenticated;
+
+-- Owner view: the studio owner's account can see EVERY booking on the
+-- website's Bookings page (bookings.html). Customers still only see their
+-- own. Add the studio owner's email here to give them access too — and
+-- list the same email(s) in ADMIN_EMAILS in supabase-config.js.
+drop policy if exists "Owner can view all bookings" on public.bookings;
+create policy "Owner can view all bookings"
+  on public.bookings for select
+  using (auth.jwt() ->> 'email' = 'psaisujay0420@gmail.com');

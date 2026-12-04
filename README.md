@@ -1,6 +1,6 @@
 # VriddhiFilms Studio — Project Assignment
 
-Multi-page static website (8 pages, one per section) for VriddhiFilms Studio (photo & cinema studio, Shivamogga, Karnataka), modelled on the AutoShield Pro reference submission.
+Multi-page static website (9 pages, one per section, plus a login page and an owner-only bookings page) for VriddhiFilms Studio (photo & cinema studio, Shivamogga, Karnataka), modelled on the AutoShield Pro reference submission.
 
 ## Run it
 
@@ -33,6 +33,7 @@ The studio's live production site is https://vriddhifilms.netlify.app/
 | `why-us.html` | ~4 KB | Why Families Choose Us |
 | `reviews.html` | ~4 KB | Client testimonials |
 | `booking.html` | ~5 KB | Booking form + confirmation |
+| `bookings.html` | ~4 KB | Owner-only page: the full bookings table |
 | `login.html` | ~4 KB | Login / sign-up page + My Bookings |
 | `auth.js` | ~8 KB | Supabase Auth: sign up, sign in, bookings |
 | `supabase-config.js` | ~1 KB | Your Supabase Project URL + anon key — edit this |
@@ -49,7 +50,7 @@ Every file is under 25 KB.
 
 ## Supabase backend (login + bookings)
 
-The site has a login page (`login.html`) backed by Supabase Auth. Bookings require an account and are saved to a Postgres `bookings` table. See `SUPABASE_SETUP.md` — create a free project at supabase.com, run `supabase-schema.sql`, and paste your Project URL + anon key into `supabase-config.js`. Until then, the site works exactly as before (booking confirms locally) and the login page shows a setup notice.
+The site has a login page (`login.html`) backed by Supabase Auth. Bookings require an account and are saved to a Postgres `bookings` table. The owner account can see the full bookings table on the website itself (`bookings.html` — the "Bookings" menu link appears only when the owner is signed in; everyone else sees a gate message, and a Row Level Security policy enforces it in the database). See `SUPABASE_SETUP.md` — create a free project at supabase.com, run `supabase-schema.sql`, and paste your Project URL + anon key into `supabase-config.js`. Until then, the site works exactly as before (booking confirms locally) and the login page shows a setup notice.
 
 ## Links
 

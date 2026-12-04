@@ -237,6 +237,18 @@ This document records every prompt issued by the user during the development of 
 
 ---
 
+### STEP 16 — Bookings Table on the Website (Owner Page)
+
+**Prompt (User):**
+> *"make the booking table to come even in website"*
+
+**AI Actions Taken:**
+1. Added an owner-only Bookings page (`bookings.html`) showing the full bookings table on the website itself — every booking (ref, name, phone, email, event, date, slot, place, guests, notes, booked-on), newest first, with a total count — instead of only in the Supabase dashboard. The "Bookings" navbar link appears only when the owner account is signed in (`auth.js` reveals it); signed-out visitors and regular customers see a "studio owner only" gate message, so customer details are never exposed publicly
+2. The real lock is in the database: a new Row Level Security policy, "Owner can view all bookings" (`using (auth.jwt() ->> 'email' = 'psaisujay0420@gmail.com')`), lets only the owner account read every row — customers still only see their own. The owner email(s) live in `ADMIN_EMAILS` in `supabase-config.js` (page gate) and in the policy in `supabase-schema.sql` (enforcement); both must match, and the studio owner's email can be added to both. The policy was applied to the live Supabase project via the dashboard SQL Editor
+3. Verified: 43/43 interaction + 29/29 auth tests pass (new cases TC-74–77: page structure, non-owners gated, owner sees all bookings incl. other customers', nav link owner-only); static audit 129/129 braces, 55/55 classes, 42/42 ids. Test report grew to 77 cases. Committed and pushed to GitHub; Netlify redeploys automatically
+
+---
+
 ## TOOLS & TECHNOLOGIES USED
 
 | Tool | Purpose |
@@ -277,6 +289,7 @@ This document records every prompt issued by the user during the development of 
 | 4 Dec 2026 | Login page fixed (blank submit buttons now show labels), Full Name added to sign-up, real Supabase project configured; 39/39 interaction + 23/23 auth tests pass, 68-case report |
 | 4 Dec 2026 | Sign-up no longer logs you straight in — it returns to the login page (email + password only); 40/40 interaction + 26/26 auth tests pass, 71-case report |
 | 4 Dec 2026 | Booking confirmation gained a "Send booking details on WhatsApp" button to Harisha's +91 97432 74513 (pre-filled message, works for pre-wedding shoots and all bookings); 42/42 interaction + 26/26 auth tests pass, 73-case report |
+| 4 Dec 2026 | Owner-only Bookings page added — the full bookings table now shows on the website itself when the owner account is signed in (RLS policy enforces it; customers still see only their own); 43/43 interaction + 29/29 auth tests pass, 77-case report |
 
 ---
 

@@ -83,6 +83,10 @@ h2{font-size:clamp(1.7rem,4vw,2.4rem);text-align:center}
 .ptab caption{caption-side:top;text-align:left;color:var(--mut);padding-bottom:.5rem}
 .ptab th,.ptab td{border:1px solid var(--line);padding:.6rem .8rem;text-align:left}
 .ptab th{background:var(--card);color:var(--gold2)}
+/* owner bookings table (bookings.html) */
+.bwrap{overflow-x:auto;max-width:1180px;margin:0 auto}
+.btable{max-width:none;white-space:nowrap;font-size:.88rem}
+.btable td{vertical-align:top}
 /* reviews */
 .stars{color:var(--gold);letter-spacing:.15em;font-size:1.1rem}
 .who{color:var(--gold2)!important;font-size:.88rem;margin-top:.8rem}

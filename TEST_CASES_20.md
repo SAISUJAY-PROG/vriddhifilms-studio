@@ -24,14 +24,14 @@
 
 | Parameter | Value |
 |-----------|-------|
-| DOM test runner | jsdom 24 on Node.js v24 (42 automated assertions) |
+| DOM test runner | jsdom 24 on Node.js v24 (43 automated assertions) |
 | Static checks | Python HTML parser, CSS brace/class audit, JS `node --check` |
 | Link checks | HTTP HEAD on all 13 Unsplash image URLs (all 200) |
 | Browsers (code target) | Chrome 130+, Firefox 132+, Safari 17+, Edge 130+ |
 | Screen sizes (CSS rules) | 320px, 480px, 768px, 1024px, 1440px, 1920px |
 | Hosting | Vercel (CDN, global edge) |
 
-**Note on method:** the site is now 8 separate pages (Home, Services, Albums, Gallery, Estimator, Why Us, Reviews, Booking) plus the login page. The VM's headless Chrome is blocked by a runtime browser policy, so no live visual browser run was possible here. Layout and responsiveness were verified by CSS inspection (media queries, grid rules) plus DOM tests. jsdom cannot navigate between pages, so cross-page links are verified by their `href` values and the booking pre-fill is verified by loading `booking.html?plan=…` directly. All behaviour below was executed, not assumed.
+**Note on method:** the site is now 9 separate pages (Home, Services, Albums, Gallery, Estimator, Why Us, Reviews, Booking, Bookings) plus the login page. The VM's headless Chrome is blocked by a runtime browser policy, so no live visual browser run was possible here. Layout and responsiveness were verified by CSS inspection (media queries, grid rules) plus DOM tests. jsdom cannot navigate between pages, so cross-page links are verified by their `href` values and the booking pre-fill is verified by loading `booking.html?plan=…` directly. All behaviour below was executed, not assumed.
 
 ---
 
@@ -39,7 +39,7 @@
 
 | TC-ID | Test Case | Expected Result | Actual Result | Status |
 |-------|-----------|-----------------|---------------|--------|
-| TC-01 | Navbar renders with 9 links on every page | Navbar visible on all 8 pages + login; Home, Services, Albums, Gallery, Estimator, Why Us, Reviews, Contact, Login; every href points to a real page or `#contact` | 9 links on every page; all hrefs resolve | ✅ PASS |
+| TC-01 | Navbar renders with 10 links on every page | Navbar visible on all 9 pages + login; Home, Services, Albums, Gallery, Estimator, Why Us, Reviews, Bookings (owner-only, hidden until the owner signs in), Contact, Login; every href points to a real page or `#contact` | 10 links on every page; all hrefs resolve | ✅ PASS |
 | TC-02 | Hamburger opens and closes menu | Click adds `.open` to nav links; second click removes it | Menu opens on click, closes on second click | ✅ PASS |
 
 ---
@@ -106,7 +106,7 @@
 
 | TC-ID | Test Case | Expected Result | Actual Result | Status |
 |-------|-----------|-----------------|---------------|--------|
-| TC-19 | Static checks pass | Every file under 25 KB; HTML parses clean; JS valid; CSS braces balanced and every class defined; submit buttons have visible labels | Largest file 18,871 bytes; 0 HTML errors across 9 pages; `node --check` passes; 126/126 braces; 53/53 classes; 36/36 ids; `.btn.big` sets dark text | ✅ PASS |
+| TC-19 | Static checks pass | Every file under 25 KB; HTML parses clean; JS valid; CSS braces balanced and every class defined; submit buttons have visible labels | Largest file 23,344 bytes; 0 HTML errors across 10 pages; `node --check` passes; 129/129 braces; 55/55 classes; 42/42 ids; `.btn.big` sets dark text | ✅ PASS |
 | TC-20 | Project links present, no JS errors | Sai LinkedIn + GitHub and client LinkedIn in footer on every page; script runs without throwing | All 3 links found on every page; 0 errors in DOM runs | ✅ PASS |
 
 ---

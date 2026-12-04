@@ -44,6 +44,7 @@ vriddhifilms-studio/
 ├── why-us.html             ← Why Families Choose Us
 ├── reviews.html            ← Client testimonials
 ├── booking.html            ← Booking form + confirmation
+├── bookings.html           ← Owner-only page: the full bookings table
 ├── login.html              ← Login / sign-up page + My Bookings
 ├── auth.js                 ← Supabase Auth: sign up, sign in, bookings
 ├── supabase-config.js      ← Supabase Project URL + anon key (edit this)
@@ -56,13 +57,13 @@ vriddhifilms-studio/
 │
 ├── client-requirements/
 │   └── CLIENT_REQUIREMENTS.md  ← Functional & non-functional requirements
-├── TEST_CASE_REPORT.md     ← 73 test cases across 8 modules
+├── TEST_CASE_REPORT.md     ← 77 test cases across 8 modules
 ├── TEST_CASES_20.md        ← 20 test cases (short version)
 ├── PROMPT_RECORD.md        ← Step-by-step AI prompt history
 ├── PROJECT_OVERVIEW.md     ← This document
 │
 └── Submission zips (6 separate zips, not one combined zip):
-    ├── VriddhiFilms-Studio-Website.zip ← Website code (8 pages + login.html, auth.js, supabase-config.js, style.css, script.js, vercel.json, README.md)
+    ├── VriddhiFilms-Studio-Website.zip ← Website code (9 pages + login.html, auth.js, supabase-config.js, style.css, script.js, vercel.json, README.md)
     ├── VriddhiFilms-Studio-Client-Requirements.zip ← Extra client-requirement file (client-requirements/CLIENT_REQUIREMENTS.md)
     ├── VriddhiFilms-Studio-Reports.zip ← PROJECT_OVERVIEW.md + TEST_CASE_REPORT.md
     ├── VriddhiFilms-Studio-Prompt-Record.zip ← PROMPT_RECORD.md
@@ -70,14 +71,14 @@ vriddhifilms-studio/
     └── VriddhiFilms-Studio-Supabase-Backend.zip ← login.html + auth.js + supabase-config.js + supabase-schema.sql + SUPABASE_SETUP.md
 ```
 
-**Total codebase:** ~66.8 KB of code (8 pages + `login.html` + `auth.js` + `supabase-config.js` + `style.css` + `script.js` + `vercel.json`) and ~132 KB for the whole submission including docs — zero dependencies, no npm, no build step.
+**Total codebase:** ~70 KB of code (9 pages + `login.html` + `auth.js` + `supabase-config.js` + `style.css` + `script.js` + `vercel.json`) and ~135 KB for the whole submission including docs — zero dependencies, no npm, no build step.
 **File-size rule:** every file in this submission is under 25 KB. One zip of everything is just over 27 KB, so the submission is delivered as 6 separate zips, each under 25 KB (same as the reference submission's multi-zip format).
 
 ---
 
 ## 3. WEBSITE ARCHITECTURE
 
-The site is 8 separate pages — one per box below — sharing one navbar, one footer, one stylesheet and one script. The navbar links to every page; "Select Plan" / "Get Quote" buttons are real links to `booking.html?plan=…`, which pre-fills the event field. The login page is a 9th page. Each page runs only the JavaScript its own elements need (the script guards every feature by element presence).
+The site is 9 separate pages — one per box below — sharing one navbar, one footer, one stylesheet and one script. The navbar links to every page; "Select Plan" / "Get Quote" buttons are real links to `booking.html?plan=…`, which pre-fills the event field. The login page is a 10th page, and the owner's Bookings page (`bookings.html`) shows the full bookings table when the owner account is signed in — its navbar link only appears for the owner. Each page runs only the JavaScript its own elements need (the script guards every feature by element presence).
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -132,7 +133,9 @@ The site has a real backend on Supabase — no server code, no build step:
 
 **Auth flow:** sign up (full name + email + password — the name is stored in the user's profile) → the account is created but the user is NOT logged straight in: the form returns to the sign-in page with "Account created! Please sign in" → sign in with just email + password returns a session (stored in the browser) → booking inserts a row with `user_id` = that user → Row Level Security means a user can only insert and read their own rows, even though the anon key is public. Booking a date requires an account: guests are sent to `login.html` and their filled form is restored afterwards. The live project is configured (see `supabase-config.js`) — booking saves to Supabase and the login page shows no setup warning.
 
-**WhatsApp:** after a booking is confirmed, the confirmation shows a "Send booking details on WhatsApp" button. It opens WhatsApp with the booking details pre-filled (ref, name, phone, event, date, slot, place, guests, notes) addressed to the owner's WhatsApp number **+91 97432 74513** — the customer taps it and sends it from their own WhatsApp, so the details (including pre-wedding shoots) reach Harisha directly. Every booking is also stored in the Supabase `bookings` table, which the studio can open in the dashboard (Table Editor). Fully automatic sending (no tap needed) would need the WhatsApp Business API and the studio's Business account — see §13.
+**WhatsApp:** after a booking is confirmed, the confirmation shows a "Send booking details on WhatsApp" button. It opens WhatsApp with the booking details pre-filled (ref, name, phone, event, date, slot, place, guests, notes) addressed to the owner's WhatsApp number **+91 97432 74513** — the customer taps it and sends it from their own WhatsApp, so the details (including pre-wedding shoots) reach Harisha directly. Every booking is also stored in the Supabase `bookings` table. Fully automatic sending (no tap needed) would need the WhatsApp Business API and the studio's Business account — see §13.
+
+**Owner bookings page:** `bookings.html` shows the full bookings table on the website itself — every booking (ref, name, phone, email, event, date, slot, place, guests, notes, booked-on), newest first, with a total count. It is owner-only: the "Bookings" navbar link appears only when the owner account is signed in, and everyone else sees a "studio owner only" message. The real lock is a Row Level Security policy ("Owner can view all bookings") that lets only the owner account read every row — customers still only ever see their own bookings, and the table is never exposed publicly. The owner email(s) are listed in `ADMIN_EMAILS` in `supabase-config.js` and in the policy in `supabase-schema.sql`; add the studio owner's email to both to give them access.
 
 ---
 
@@ -348,7 +351,7 @@ In `script.js`, replace the booking `submit` handler's confirmation block with a
 - [ ] Real date-availability calendar
 - [x] Booking details to the owner's WhatsApp — a "Send booking details on WhatsApp" button on the booking confirmation opens a pre-filled message to +91 97432 74513 (works for every booking, including pre-wedding shoots)
 - [ ] Fully automatic WhatsApp confirmation (WhatsApp Business API — needs the studio's Business account, no tap from the customer)
-- [ ] Admin dashboard to view bookings
+- [x] Admin bookings page on the website (`bookings.html` — owner-only, shows the full bookings table from Supabase)
 - [ ] Client login / gallery delivery portal
 - [ ] Google Maps embed for studio directions
 - [ ] Kannada language toggle

@@ -8,8 +8,8 @@
 **Test Date:** 4 December 2026
 **Tester:** Sai Sujay P (developer) + automated DOM test suite
 **Test Type:** Functional, UI, Responsive (CSS inspection), Integration, Static
-**Total Test Cases:** 73
-**Passed:** 73 | **Failed:** 0
+**Total Test Cases:** 77
+**Passed:** 77 | **Failed:** 0
 
 ---
 
@@ -24,7 +24,7 @@
 
 | Parameter | Value |
 |-----------|-------|
-| DOM test runner | jsdom 24 on Node.js v24 (42 interaction assertions + 26 auth assertions against a mocked Supabase client) |
+| DOM test runner | jsdom 24 on Node.js v24 (43 interaction assertions + 29 auth assertions against a mocked Supabase client) |
 | Static checks | Python HTML parser, CSS brace/class audit, JS `node --check` |
 | Link checks | HTTP HEAD on all 13 Unsplash image URLs (all 200) |
 | Browsers (code target) | Chrome 130+, Firefox 132+, Safari 17+, Edge 130+ |
@@ -41,11 +41,11 @@
 |-------|-----------|-----------------|---------------|--------|
 | TC-01 | Navbar renders on every page | `.nav` present on all 8 pages + login | Present on all 9 pages | ✅ PASS |
 | TC-02 | Each page has its own section | Home, Services, Albums, Gallery, Estimator, Why Us, Reviews, Booking | Each page has its section id | ✅ PASS |
-| TC-03 | 9 nav links on every page | Home, Services, Albums, Gallery, Estimator, Why Us, Reviews, Contact, Login | 9 links on every page | ✅ PASS |
+| TC-03 | 10 nav links on every page | Home, Services, Albums, Gallery, Estimator, Why Us, Reviews, Bookings (owner-only, hidden until the owner signs in), Contact, Login | 10 links on every page | ✅ PASS |
 | TC-04 | Active link matches the page | Current page highlighted (Book Now button on booking page) | Active link correct on all 8 pages | ✅ PASS |
 | TC-10 | Every nav href resolves | Each link points to a real page file or `#contact` | All resolve | ✅ PASS |
 | TC-11 | Footer links on every page | Sai LinkedIn + GitHub, client LinkedIn in footer | All 3 links on every page | ✅ PASS |
-| TC-36 | Login page nav matches | 9 links, Login active | 9 links, Login active | ✅ PASS |
+| TC-36 | Login page nav matches | 10 links, Login active | 10 links, Login active | ✅ PASS |
 | TC-37 | Home hero CTAs link to pages | "Book Your Date" → booking.html, "View Packages" → services.html | Both hrefs correct | ✅ PASS |
 | TC-39 | Login signed-in view links to booking | "Book Another Date" → booking.html | href correct | ✅ PASS |
 
@@ -127,7 +127,7 @@
 | TC-40 | Every file under 25 KB | All pages, CSS, JS and docs ≤ 25,000 bytes | Largest file 18,871 bytes | ✅ PASS |
 | TC-41 | HTML parses cleanly | No unclosed tags / stray closers on any page | 0 errors across 9 pages | ✅ PASS |
 | TC-42 | JS syntax valid | `node --check` passes for script.js and auth.js | Pass | ✅ PASS |
-| TC-43 | CSS complete | Braces balanced; every HTML class defined; every JS id exists | 126/126 braces, 53/53 classes, 36/36 ids | ✅ PASS |
+| TC-43 | CSS complete | Braces balanced; every HTML class defined; every JS id exists | 129/129 braces, 55/55 classes, 42/42 ids | ✅ PASS |
 | TC-44 | Project links present | Sai LinkedIn + GitHub, client LinkedIn in footer | All 3 links found | ✅ PASS |
 | TC-45 | No JS errors on load | Script executes without throwing on any page | 0 errors in jsdom runs | ✅ PASS |
 
@@ -163,6 +163,10 @@
 | TC-69 | Sign-up returns to the sign-in form | After creating an account the user is NOT logged straight in — the sign-in form is shown | Sign-in form shown, nav back to "Login" | ✅ PASS |
 | TC-70 | Sign-up shows "please sign in" | Success message tells the user to sign in with email + password | "Account created! Please sign in…" shown | ✅ PASS |
 | TC-71 | Sign-in after sign-up works | Sign-in form asks only email + password (no name) and signs the new account in | Signed in, welcome shows the name | ✅ PASS |
+| TC-74 | Bookings page structure | Owner table + gate message present; Bookings nav link hidden by default | Table and gate present, link hidden | ✅ PASS |
+| TC-75 | Bookings page gates non-owners | Signed in as a regular customer, open bookings.html | "Studio owner only" gate shown, no table | ✅ PASS |
+| TC-76 | Owner sees all bookings | Signed in as the owner account, open bookings.html | Table lists every booking (incl. other customers') with a total count | ✅ PASS |
+| TC-77 | Bookings nav link is owner-only | Nav link hidden for customers, revealed for the signed-in owner | Hidden / revealed correctly | ✅ PASS |
 
 ---
 
@@ -177,8 +181,8 @@
 | Booking Form | 11 | 11 | 0 |
 | Gallery Lightbox | 2 | 2 | 0 |
 | Static Checks | 7 | 7 | 0 |
-| Supabase Auth & Backend | 26 | 26 | 0 |
-| **TOTAL** | **73** | **73** | **0** |
+| Supabase Auth & Backend | 30 | 30 | 0 |
+| **TOTAL** | **77** | **77** | **0** |
 
 ### Overall Result: ✅ ALL TESTS PASSED
 

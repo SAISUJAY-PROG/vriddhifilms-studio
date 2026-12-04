@@ -11,7 +11,7 @@ The website now has a real backend: **Supabase Auth** (email + password login) a
 
 1. Go to https://supabase.com/dashboard and sign in (Google or GitHub is fine).
 2. **New project** → name it `vriddhifilms` → set a database password (save it somewhere) → pick the closest region → **Create new project**. Wait ~1 minute for it to start.
-3. In the project, open **SQL Editor** → **New query** → paste the whole of `supabase-schema.sql` → **Run**. You should see "Success. No rows returned" — the `bookings` table is now live. (The file ends with a `GRANT … TO authenticated` — tables created by raw SQL get no role grants by default, and without it even signed-in users get "permission denied for table bookings".)
+3. In the project, open **SQL Editor** → **New query** → paste the whole of `supabase-schema.sql` → **Run**. You should see "Success. No rows returned" — the `bookings` table is now live. (The file ends with a `GRANT … TO authenticated` — tables created by raw SQL get no role grants by default, and without it even signed-in users get "permission denied for table bookings" — and an "Owner can view all bookings" policy that lets the owner account see the full table on the website's Bookings page. Change the owner email in that policy and in `ADMIN_EMAILS` in `supabase-config.js` to your own.)
 
 ## 2. Connect the website to your project
 

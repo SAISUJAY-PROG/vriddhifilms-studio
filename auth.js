@@ -85,6 +85,26 @@
     });
   }
 
+  /* owner check — the Bookings page and its nav link are owner-only.
+     This is only the page's own gate; the "Owner can view all bookings"
+     RLS policy in supabase-schema.sql is what actually protects the data. */
+  function isAdmin(user) {
+    return !!(user && user.email && typeof ADMIN_EMAILS !== 'undefined' &&
+      ADMIN_EMAILS.indexOf(user.email) !== -1);
+  }
+
+  /* every booking in the table (the RLS policy returns all rows only
+     for the owner account; anyone else gets just their own) */
+  function getAllBookings() {
+    return getSession().then(function (session) {
+      if (!session || !isAdmin(session.user)) return [];
+      var c = getClient();
+      if (!c) return [];
+      return c.from('bookings').select('*').order('created_at', { ascending: false })
+        .then(function (r) { return r.error ? [] : (r.data || []); });
+    });
+  }
+
   function friendlyError(msg) {
     if (/invalid login credentials/i.test(msg)) return 'Wrong email or password. Please try again.';
     if (/email not confirmed/i.test(msg)) return 'Please confirm your email first — check your inbox for the Supabase confirmation link.';
@@ -105,8 +125,11 @@
 
   function updateAuthLink() {
     var link = document.getElementById('authLink');
-    if (!link) return;
+    var bookingsLink = document.getElementById('bookingsLink');
     getSession().then(function (session) {
+      /* the Bookings nav link only appears for the signed-in owner */
+      if (bookingsLink) bookingsLink.hidden = !(session && isAdmin(session.user));
+      if (!link) return;
       if (session && session.user && session.user.email) {
         link.textContent = displayName(session.user);
         link.href = 'login.html';
@@ -226,6 +249,42 @@
     getSession().then(renderAuthState);
   }
 
+  /* bookings page wiring — the owner's view of every booking.
+     Signed-out visitors and regular customers only see the gate
+     message; the owner sees the full table from Supabase. */
+  function initBookingsPage() {
+    var gate = document.getElementById('bookingsGate');
+    var wrap = document.getElementById('bookingsWrap');
+    if (!gate || !wrap) return;
+    var count = document.getElementById('bookingsCount');
+    var body = document.getElementById('allBookingsBody');
+    getSession().then(function (session) {
+      if (!session || !isAdmin(session.user)) {
+        gate.hidden = false; wrap.hidden = true;
+        return;
+      }
+      gate.hidden = true; wrap.hidden = false;
+      getAllBookings().then(function (rows) {
+        if (count) count.textContent = rows.length + (rows.length === 1 ? ' booking' : ' bookings') + ' in total';
+        if (!rows.length) {
+          body.innerHTML = '<tr><td colspan="11" class="muted">No bookings yet — they will appear here as customers book.</td></tr>';
+          return;
+        }
+        var esc = function (v) {
+          return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+          });
+        };
+        body.innerHTML = rows.map(function (r) {
+          return '<tr><td>' + esc(r.ref) + '</td><td>' + esc(r.name) + '</td><td>' + esc(r.phone) +
+            '</td><td>' + esc(r.email) + '</td><td>' + esc(r.event) + '</td><td>' + esc(r.event_date) +
+            '</td><td>' + esc(r.slot) + '</td><td>' + esc(r.place) + '</td><td>' + esc(r.guests) +
+            '</td><td>' + esc(r.notes) + '</td><td>' + esc(String(r.created_at || '').slice(0, 10)) + '</td></tr>';
+        }).join('');
+      });
+    });
+  }
+
   window.VF_AUTH = {
     configured: configured,
     getSession: getSession,
@@ -233,10 +292,12 @@
     signIn: signIn,
     signOut: signOut,
     saveBooking: saveBooking,
-    getMyBookings: getMyBookings
+    getMyBookings: getMyBookings,
+    getAllBookings: getAllBookings,
+    isAdmin: isAdmin
   };
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { updateAuthLink(); watchAuth(); initLoginPage(); });
-  } else { updateAuthLink(); watchAuth(); initLoginPage(); }
+    document.addEventListener('DOMContentLoaded', function () { updateAuthLink(); watchAuth(); initLoginPage(); initBookingsPage(); });
+  } else { updateAuthLink(); watchAuth(); initLoginPage(); initBookingsPage(); }
 })();
