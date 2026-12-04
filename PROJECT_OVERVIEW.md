@@ -56,7 +56,7 @@ vriddhifilms-studio/
 │
 ├── client-requirements/
 │   └── CLIENT_REQUIREMENTS.md  ← Functional & non-functional requirements
-├── TEST_CASE_REPORT.md     ← 63 test cases across 8 modules
+├── TEST_CASE_REPORT.md     ← 68 test cases across 8 modules
 ├── TEST_CASES_20.md        ← 20 test cases (short version)
 ├── PROMPT_RECORD.md        ← Step-by-step AI prompt history
 ├── PROJECT_OVERVIEW.md     ← This document
@@ -125,12 +125,12 @@ The site has a real backend on Supabase — no server code, no build step:
 | Piece | File | What it does |
 |-------|------|--------------|
 | Config | `supabase-config.js` | Project URL + anon key (the only file you edit) |
-| Auth logic | `auth.js` | Sign up / sign in / sign out, session check, save + list bookings |
-| Login page | `login.html` | Sign-in / create-account form, My Bookings list, log out |
+| Auth logic | `auth.js` | Sign up (with full name) / sign in / sign out, session check, save + list bookings |
+| Login page | `login.html` | Sign-in / create-account form (name asked on sign-up), My Bookings list, log out |
 | Database | `supabase-schema.sql` | `bookings` table + Row Level Security policies |
 | Setup guide | `SUPABASE_SETUP.md` | Create the free project, run the SQL, paste the keys (5 minutes) |
 
-**Auth flow:** sign up → Supabase creates the user in `auth.users` → sign in returns a session (stored in the browser) → booking inserts a row with `user_id` = that user → Row Level Security means a user can only insert and read their own rows, even though the anon key is public. Booking a date requires an account: guests are sent to `login.html` and their filled form is restored afterwards. Until Supabase is configured (placeholders still in `supabase-config.js`), the site works exactly as before — booking confirms locally and the login page shows a setup notice.
+**Auth flow:** sign up (full name + email + password — the name is stored in the user's profile) → Supabase creates the user in `auth.users` → sign in returns a session (stored in the browser) → booking inserts a row with `user_id` = that user → Row Level Security means a user can only insert and read their own rows, even though the anon key is public. Booking a date requires an account: guests are sent to `login.html` and their filled form is restored afterwards. Until Supabase is configured (placeholders still in `supabase-config.js`), the site works exactly as before — booking confirms locally and the login page shows a setup notice.
 
 ---
 
@@ -145,7 +145,7 @@ The site has a real backend on Supabase — no server code, no build step:
 | Google Fonts | CDN | Playfair Display (headings), Inter (body) |
 | Unsplash CDN | — | All 13 wedding & photography images |
 | Supabase JS | CDN v2 | Auth client (`@supabase/supabase-js@2`) |
-| Supabase Auth | Cloud | Email + password sign up / sign in / sessions |
+| Supabase Auth | Cloud | Email + password + full name sign up / sign in / sessions |
 | Supabase Postgres | Cloud | `bookings` table + Row Level Security |
 
 ### DevOps & Hosting

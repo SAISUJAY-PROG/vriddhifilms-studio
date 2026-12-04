@@ -27,10 +27,13 @@
     }).catch(function () { return null; });
   }
 
-  function signUp(email, password) {
+  function signUp(email, password, name) {
     var c = getClient();
     if (!c) return Promise.resolve({ error: 'Supabase is not configured yet.' });
-    return c.auth.signUp({ email: email, password: password }).then(function (r) {
+    return c.auth.signUp({
+      email: email, password: password,
+      options: { data: { full_name: name || '' } }
+    }).then(function (r) {
       if (r.error) return { error: friendlyError(r.error.message) };
       updateAuthLink();
       /* No session back = email confirmation is switched on in Supabase. */
@@ -92,13 +95,20 @@
     return msg;
   }
 
-  /* nav: "Login" becomes the signed-in user's email */
+  /* nav: "Login" becomes the signed-in user's first name (or email prefix) */
+  function displayName(user) {
+    var meta = user && user.user_metadata;
+    if (meta && meta.full_name) return meta.full_name.split(' ')[0];
+    if (user && user.email) return user.email.split('@')[0];
+    return 'Login';
+  }
+
   function updateAuthLink() {
     var link = document.getElementById('authLink');
     if (!link) return;
     getSession().then(function (session) {
       if (session && session.user && session.user.email) {
-        link.textContent = session.user.email.split('@')[0];
+        link.textContent = displayName(session.user);
         link.href = 'login.html';
         link.title = session.user.email + ' — My Account';
       } else {
@@ -123,6 +133,8 @@
     if (!form) return;
     var email = document.getElementById('authEmail'),
         pass = document.getElementById('authPass'),
+        nameWrap = document.getElementById('nameWrap'),
+        nameInput = document.getElementById('authName'),
         err = document.getElementById('authErr'),
         ok = document.getElementById('authOk'),
         mode = 'signin',
@@ -143,6 +155,9 @@
         tabs.forEach(function (x) { x.classList.toggle('on', x === t); });
         document.getElementById('authSubmit').textContent =
           mode === 'signup' ? 'Create Account →' : 'Sign In →';
+        /* name is asked only when creating an account */
+        if (nameWrap) nameWrap.hidden = mode !== 'signup';
+        if (nameInput) { nameInput.disabled = mode !== 'signup'; nameInput.required = mode === 'signup'; }
         err.hidden = true; ok.hidden = true;
       });
     });
@@ -151,7 +166,8 @@
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
       var em = email.value.trim(), pw = pass.value;
-      var done = mode === 'signup' ? signUp(em, pw) : signIn(em, pw);
+      var nm = nameInput ? nameInput.value.trim() : '';
+      var done = mode === 'signup' ? signUp(em, pw, nm) : signIn(em, pw);
       done.then(function (r) {
         if (r.error) { showErr(r.error); return; }
         if (r.needsConfirm) {
@@ -173,7 +189,8 @@
         return;
       }
       signedOut.hidden = true; signedIn.hidden = false;
-      who.textContent = session.user.email;
+      var meta = session.user.user_metadata;
+      who.textContent = (meta && meta.full_name) ? meta.full_name : session.user.email;
       getMyBookings().then(function (rows) {
         if (!rows.length) {
           list.innerHTML = '<p class="muted">No bookings yet — book a date and it will show up here.</p>';

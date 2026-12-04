@@ -17,7 +17,7 @@ h2{font-size:clamp(1.7rem,4vw,2.4rem);text-align:center}
 .btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
 .btn-sm{padding:.5rem 1rem}
 .btn.block{width:100%;text-align:center}
-.btn.big{width:100%;padding:.9rem;font-size:1.05rem}
+.btn.big{width:100%;padding:.9rem;font-size:1.05rem;color:#1a1206;font-family:Inter,sans-serif}
 /* nav */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:1.2rem;padding:.9rem 4vw;transition:.3s}
 .nav.scrolled{background:rgba(18,13,10,.92);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(0,0,0,.5)}

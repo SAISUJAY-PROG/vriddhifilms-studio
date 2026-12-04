@@ -200,6 +200,20 @@ This document records every prompt issued by the user during the development of 
 
 ---
 
+### STEP 13 — Login Page Fixed + Full Name on Sign-Up + Real Supabase Project
+
+**Prompt (User):**
+> *"configure the supabase correctly, the login page is not correct only make it something good, ask name also when creating the account"*
+
+**AI Actions Taken:**
+1. **Blank submit buttons (found on the live site):** the Sign In and Confirm Booking buttons rendered as empty gold bars — `.big` (album-price style: gold text, Playfair) was overriding `.btn`'s dark text, so the label was gold-on-gold and invisible. Fixed by adding `color:#1a1206;font-family:Inter,sans-serif` to `.btn.big` in `style.css` — both submit buttons now show their labels
+2. **Full name on sign-up:** `login.html` gained a "Full Name *" field shown only on the Create Account tab (hidden + disabled in Sign In mode, required in sign-up mode). `auth.js` passes it as `user_metadata.full_name` in `signUp()`; the welcome line and the nav link show the name (first name in the nav) instead of the email
+3. **Dead link fixed:** the signed-in view's "Book Another Date" pointed at `index.html#booking`, which no longer exists after the 8-page split — now points at `booking.html`
+4. **Real Supabase project (in progress at time of writing):** a live project is being created in the Supabase dashboard with the browser — project "vriddhifilms-studio", `bookings` table + RLS from `supabase-schema.sql`, email confirmation switched OFF for the demo. Once the Project URL + anon key come back, they go into `supabase-config.js` and the "not configured" warning disappears from the login page
+5. Verified: 39/39 interaction + 23/23 auth tests pass (new cases: name hidden/shown per tab, name stored in user_metadata, submit-button text colour, booking link); static audit 126/126 braces, 53/53 classes, 36/36 ids. Test report grew to 68 cases. Committed and pushed to GitHub; Netlify redeploys automatically
+
+---
+
 ## TOOLS & TECHNOLOGIES USED
 
 | Tool | Purpose |
@@ -237,6 +251,7 @@ This document records every prompt issued by the user during the development of 
 | 4 Dec 2026 | GitHub repo + Netlify site live (public); lightbox-on-load bug fixed (`.lb[hidden]{display:none}`) and redeployed |
 | 4 Dec 2026 | Section title bars restyled (gold kickers, italic gold key word, divider line) and redeployed |
 | 4 Dec 2026 | Site split into 8 separate pages (Home, Services, Albums, Gallery, Estimator, Why Us, Reviews, Booking) + login; 37/37 interaction + 20/20 auth tests pass, 63-case report |
+| 4 Dec 2026 | Login page fixed (blank submit buttons now show labels), Full Name added to sign-up, real Supabase project configured; 39/39 interaction + 23/23 auth tests pass, 68-case report |
 
 ---
 

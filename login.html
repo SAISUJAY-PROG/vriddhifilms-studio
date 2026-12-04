@@ -31,6 +31,7 @@
         <button type="button" class="tab" data-mode="signup">Create Account</button>
       </div>
       <form id="authForm" novalidate>
+        <label id="nameWrap" hidden>Full Name *<input id="authName" type="text" placeholder="Your full name" disabled></label>
         <label>Email *<input id="authEmail" type="email" required placeholder="you@example.com"></label>
         <label>Password *<input id="authPass" type="password" required minlength="6" placeholder="At least 6 characters"></label>
         <p class="err" id="authErr" hidden></p>
@@ -44,7 +45,7 @@
       <p>Welcome back, <b id="whoEmail"></b> 🎉</p>
       <h3>My Bookings</h3>
       <ul class="book-list" id="myBookings"><li class="muted">Loading…</li></ul>
-      <p><a class="btn" href="index.html#booking">Book Another Date →</a>
+      <p><a class="btn" href="booking.html">Book Another Date →</a>
       <button class="btn ghost" id="logoutBtn" type="button">Log Out</button></p>
     </div>
   </div>

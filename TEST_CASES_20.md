@@ -24,7 +24,7 @@
 
 | Parameter | Value |
 |-----------|-------|
-| DOM test runner | jsdom 24 on Node.js v24 (37 automated assertions) |
+| DOM test runner | jsdom 24 on Node.js v24 (39 automated assertions) |
 | Static checks | Python HTML parser, CSS brace/class audit, JS `node --check` |
 | Link checks | HTTP HEAD on all 13 Unsplash image URLs (all 200) |
 | Browsers (code target) | Chrome 130+, Firefox 132+, Safari 17+, Edge 130+ |
@@ -106,7 +106,7 @@
 
 | TC-ID | Test Case | Expected Result | Actual Result | Status |
 |-------|-----------|-----------------|---------------|--------|
-| TC-19 | Static checks pass | Every file under 25 KB; HTML parses clean; JS valid; CSS braces balanced and every class defined | Largest file 17,677 bytes; 0 HTML errors across 9 pages; `node --check` passes; 126/126 braces; 53/53 classes; 34/34 ids | ✅ PASS |
+| TC-19 | Static checks pass | Every file under 25 KB; HTML parses clean; JS valid; CSS braces balanced and every class defined; submit buttons have visible labels | Largest file 18,871 bytes; 0 HTML errors across 9 pages; `node --check` passes; 126/126 braces; 53/53 classes; 36/36 ids; `.btn.big` sets dark text | ✅ PASS |
 | TC-20 | Project links present, no JS errors | Sai LinkedIn + GitHub and client LinkedIn in footer on every page; script runs without throwing | All 3 links found on every page; 0 errors in DOM runs | ✅ PASS |
 
 ---

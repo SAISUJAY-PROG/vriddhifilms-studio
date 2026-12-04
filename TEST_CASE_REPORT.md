@@ -8,8 +8,8 @@
 **Test Date:** 4 December 2026
 **Tester:** Sai Sujay P (developer) + automated DOM test suite
 **Test Type:** Functional, UI, Responsive (CSS inspection), Integration, Static
-**Total Test Cases:** 63
-**Passed:** 63 | **Failed:** 0
+**Total Test Cases:** 68
+**Passed:** 68 | **Failed:** 0
 
 ---
 
@@ -24,14 +24,14 @@
 
 | Parameter | Value |
 |-----------|-------|
-| DOM test runner | jsdom 24 on Node.js v24 (37 interaction assertions + 20 auth assertions against a mocked Supabase client) |
+| DOM test runner | jsdom 24 on Node.js v24 (39 interaction assertions + 23 auth assertions against a mocked Supabase client) |
 | Static checks | Python HTML parser, CSS brace/class audit, JS `node --check` |
 | Link checks | HTTP HEAD on all 13 Unsplash image URLs (all 200) |
 | Browsers (code target) | Chrome 130+, Firefox 132+, Safari 17+, Edge 130+ |
 | Screen sizes (CSS rules) | 320px, 480px, 768px, 1024px, 1440px, 1920px |
 | Hosting | Vercel (CDN, global edge) |
 
-**Note on method:** the site is now 8 separate pages (one per section) plus the login page — see Module 1. The VM's headless Chrome is blocked by a runtime browser policy, so no live visual browser run was possible here. Layout and responsiveness were verified by CSS inspection (media queries, grid rules) plus DOM tests. jsdom cannot navigate between pages, so cross-page links are verified by their `href` values and the booking pre-fill is verified by loading `booking.html?plan=…` directly; the booking login redirect is verified by its sessionStorage effect. All functional behaviour below was executed, not assumed. The Supabase Auth tests (Module 8) ran against a mocked Supabase client (in-memory users + bookings) because no real Supabase project exists yet — the same code paths run against the real client once `supabase-config.js` is filled in. Booking tests TC-21–TC-27 ran in the no-auth fallback mode (auth.js not loaded), which is how the site behaves before Supabase is configured; the auth-gated booking flow is covered by TC-46–TC-52.
+**Note on method:** the site is now 8 separate pages (one per section) plus the login page — see Module 1. The VM's headless Chrome is blocked by a runtime browser policy, so no live visual browser run was possible here. Layout and responsiveness were verified by CSS inspection (media queries, grid rules) plus DOM tests. jsdom cannot navigate between pages, so cross-page links are verified by their `href` values and the booking pre-fill is verified by loading `booking.html?plan=…` directly; the booking login redirect is verified by its sessionStorage effect. All functional behaviour below was executed, not assumed. The Supabase Auth tests (Module 8) ran against a mocked Supabase client (in-memory users + bookings) because no real Supabase project exists yet — the same code paths run against the real client once `supabase-config.js` is filled in. Booking tests TC-21–TC-27 ran in the no-auth fallback mode (auth.js not loaded), which is how the site behaves before Supabase is configured; the auth-gated booking flow is covered by TC-48–TC-54.
 
 ---
 
@@ -47,6 +47,7 @@
 | TC-11 | Footer links on every page | Sai LinkedIn + GitHub, client LinkedIn in footer | All 3 links on every page | ✅ PASS |
 | TC-36 | Login page nav matches | 9 links, Login active | 9 links, Login active | ✅ PASS |
 | TC-37 | Home hero CTAs link to pages | "Book Your Date" → booking.html, "View Packages" → services.html | Both hrefs correct | ✅ PASS |
+| TC-39 | Login signed-in view links to booking | "Book Another Date" → booking.html | href correct | ✅ PASS |
 
 ---
 
@@ -120,12 +121,13 @@
 
 | TC-ID | Test Case | Expected Result | Actual Result | Status |
 |-------|-----------|-----------------|---------------|--------|
-| TC-38 | Every file under 25 KB | All pages, CSS, JS and docs ≤ 25,000 bytes | Largest file 17,677 bytes | ✅ PASS |
-| TC-39 | HTML parses cleanly | No unclosed tags / stray closers on any page | 0 errors across 9 pages | ✅ PASS |
-| TC-40 | JS syntax valid | `node --check` passes for script.js and auth.js | Pass | ✅ PASS |
-| TC-41 | CSS complete | Braces balanced; every HTML class defined; every JS id exists | 126/126 braces, 53/53 classes, 34/34 ids | ✅ PASS |
-| TC-42 | Project links present | Sai LinkedIn + GitHub, client LinkedIn in footer | All 3 links found | ✅ PASS |
-| TC-43 | No JS errors on load | Script executes without throwing on any page | 0 errors in jsdom runs | ✅ PASS |
+| TC-38 | Submit buttons have visible labels | `.btn.big` sets dark text on the gold button | `color:#1a1206` in `.btn.big` rule | ✅ PASS |
+| TC-40 | Every file under 25 KB | All pages, CSS, JS and docs ≤ 25,000 bytes | Largest file 18,871 bytes | ✅ PASS |
+| TC-41 | HTML parses cleanly | No unclosed tags / stray closers on any page | 0 errors across 9 pages | ✅ PASS |
+| TC-42 | JS syntax valid | `node --check` passes for script.js and auth.js | Pass | ✅ PASS |
+| TC-43 | CSS complete | Braces balanced; every HTML class defined; every JS id exists | 126/126 braces, 53/53 classes, 36/36 ids | ✅ PASS |
+| TC-44 | Project links present | Sai LinkedIn + GitHub, client LinkedIn in footer | All 3 links found | ✅ PASS |
+| TC-45 | No JS errors on load | Script executes without throwing on any page | 0 errors in jsdom runs | ✅ PASS |
 
 ---
 
@@ -133,26 +135,29 @@
 
 | TC-ID | Test Case | Expected Result | Actual Result | Status |
 |-------|-----------|-----------------|---------------|--------|
-| TC-44 | Nav has 9 links incl. Login (booking page) | 9 nav links, Login present | 9 links found | ✅ PASS |
-| TC-45 | Auth link points to login.html | `#authLink` href is login.html | href correct | ✅ PASS |
-| TC-46 | Booking while logged out saves pending details | Filled details saved to sessionStorage | Pending saved (name + event) | ✅ PASS |
-| TC-47 | Logged-out booking shows no confirmation | Confirmation stays hidden, form stays | No confirmation shown | ✅ PASS |
-| TC-48 | Sign-in with unknown user errors | Error returned, no session | Error returned | ✅ PASS |
-| TC-49 | Sign-up creates an account | New email + password signs the user in | Account created, session set | ✅ PASS |
-| TC-50 | Logged-in booking shows confirmation | Confirmation card appears | Confirmation shown | ✅ PASS |
-| TC-51 | Confirmation says "Saved to your account" | Saved-to-account text present | Text present | ✅ PASS |
-| TC-52 | Booking row inserted in mock Supabase | Row with event + VF- ref in bookings table | Row inserted | ✅ PASS |
-| TC-53 | Nav link shows signed-in user | `#authLink` text becomes email prefix | Shows "test" | ✅ PASS |
-| TC-54 | Login page shows signed-in view | Signed-in panel visible, sign-in form hidden | Signed-in view shown | ✅ PASS |
-| TC-55 | Welcome shows user email | Email shown in welcome line | test@example.com shown | ✅ PASS |
-| TC-56 | My Bookings lists the saved booking | Saved booking appears in the list | Booking listed | ✅ PASS |
-| TC-57 | Config warning hidden when configured | Setup warning hidden | Warning hidden | ✅ PASS |
-| TC-58 | Log out returns to signed-out view | Signed-in view hides, sign-in form shows | Signed-out view shown | ✅ PASS |
-| TC-59 | Wrong password shows a friendly error | "Wrong email or password" shown, stays signed out | Friendly error shown | ✅ PASS |
-| TC-60 | Correct sign-in shows signed-in view | Signed-in panel visible | Signed-in view shown | ✅ PASS |
-| TC-61 | Sign-up with existing email errors | "already exists" error shown | Error shown | ✅ PASS |
-| TC-62 | Supabase not configured shows setup warning | Setup warning visible | Warning shown | ✅ PASS |
-| TC-63 | VF_AUTH reports not configured | `VF_AUTH.configured` is false | configured = false | ✅ PASS |
+| TC-46 | Nav has 9 links incl. Login (booking page) | 9 nav links, Login present | 9 links found | ✅ PASS |
+| TC-47 | Auth link points to login.html | `#authLink` href is login.html | href correct | ✅ PASS |
+| TC-48 | Booking while logged out saves pending details | Filled details saved to sessionStorage | Pending saved (name + event) | ✅ PASS |
+| TC-49 | Logged-out booking shows no confirmation | Confirmation stays hidden, form stays | No confirmation shown | ✅ PASS |
+| TC-50 | Sign-in with unknown user errors | Error returned, no session | Error returned | ✅ PASS |
+| TC-51 | Sign-up creates an account | New email + password + name signs the user in | Account created, session set | ✅ PASS |
+| TC-52 | Logged-in booking shows confirmation | Confirmation card appears | Confirmation shown | ✅ PASS |
+| TC-53 | Confirmation says "Saved to your account" | Saved-to-account text present | Text present | ✅ PASS |
+| TC-54 | Booking row inserted in mock Supabase | Row with event + VF- ref in bookings table | Row inserted | ✅ PASS |
+| TC-55 | Nav link shows signed-in user first name | `#authLink` text becomes first name | Shows "Test" | ✅ PASS |
+| TC-56 | Login page shows signed-in view | Signed-in panel visible, sign-in form hidden | Signed-in view shown | ✅ PASS |
+| TC-57 | Welcome shows user full name | Full name shown in welcome line | "Test User" shown | ✅ PASS |
+| TC-58 | My Bookings lists the saved booking | Saved booking appears in the list | Booking listed | ✅ PASS |
+| TC-59 | Config warning hidden when configured | Setup warning hidden | Warning hidden | ✅ PASS |
+| TC-60 | Log out returns to signed-out view | Signed-in view hides, sign-in form shows | Signed-out view shown | ✅ PASS |
+| TC-61 | Wrong password shows a friendly error | "Wrong email or password" shown, stays signed out | Friendly error shown | ✅ PASS |
+| TC-62 | Correct sign-in shows signed-in view | Signed-in panel visible | Signed-in view shown | ✅ PASS |
+| TC-63 | Sign-up with existing email errors | "already exists" error shown | Error shown | ✅ PASS |
+| TC-64 | Supabase not configured shows setup warning | Setup warning visible | Warning shown | ✅ PASS |
+| TC-65 | VF_AUTH reports not configured | `VF_AUTH.configured` is false | configured = false | ✅ PASS |
+| TC-66 | Name field hidden in sign-in mode | Name input hidden and disabled on Sign In tab | Hidden + disabled | ✅ PASS |
+| TC-67 | Name field shown in create-account mode | Name input visible and enabled on Create Account tab | Visible + enabled | ✅ PASS |
+| TC-68 | Sign-up stores the full name | Name saved in user profile (user_metadata) | full_name = "Test User" | ✅ PASS |
 
 ---
 
@@ -160,15 +165,15 @@
 
 | Module | Total TCs | Passed | Failed |
 |--------|-----------|--------|--------|
-| Multi-Page Structure & Navigation | 8 | 8 | 0 |
+| Multi-Page Structure & Navigation | 9 | 9 | 0 |
 | Content | 5 | 5 | 0 |
 | Navigation Behaviour | 6 | 6 | 0 |
 | Price Estimator | 7 | 7 | 0 |
 | Booking Form | 9 | 9 | 0 |
 | Gallery Lightbox | 2 | 2 | 0 |
-| Static Checks | 6 | 6 | 0 |
-| Supabase Auth & Backend | 20 | 20 | 0 |
-| **TOTAL** | **63** | **63** | **0** |
+| Static Checks | 7 | 7 | 0 |
+| Supabase Auth & Backend | 23 | 23 | 0 |
+| **TOTAL** | **68** | **68** | **0** |
 
 ### Overall Result: ✅ ALL TESTS PASSED
 
