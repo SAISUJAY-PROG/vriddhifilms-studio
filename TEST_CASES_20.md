@@ -5,7 +5,7 @@
 
 **Project:** VriddhiFilms Studio
 **Live URL:** https://vriddhifilms.netlify.app/
-**Test Date:** 1 December 2026
+**Test Date:** 4 December 2026
 **Tester:** Sai Sujay P (developer) + automated DOM test suite
 **Test Type:** Functional, UI, Responsive (CSS inspection), Integration, Static
 **Total Test Cases:** 20
@@ -24,14 +24,14 @@
 
 | Parameter | Value |
 |-----------|-------|
-| DOM test runner | jsdom 24 on Node.js v24 (32 automated assertions) |
+| DOM test runner | jsdom 24 on Node.js v24 (37 automated assertions) |
 | Static checks | Python HTML parser, CSS brace/class audit, JS `node --check` |
 | Link checks | HTTP HEAD on all 13 Unsplash image URLs (all 200) |
 | Browsers (code target) | Chrome 130+, Firefox 132+, Safari 17+, Edge 130+ |
 | Screen sizes (CSS rules) | 320px, 480px, 768px, 1024px, 1440px, 1920px |
 | Hosting | Vercel (CDN, global edge) |
 
-**Note on method:** the VM's headless Chrome is blocked by a runtime browser policy, so no live visual browser run was possible here. Layout and responsiveness were verified by CSS inspection (media queries, grid rules) plus DOM tests. All behaviour below was executed, not assumed.
+**Note on method:** the site is now 8 separate pages (Home, Services, Albums, Gallery, Estimator, Why Us, Reviews, Booking) plus the login page. The VM's headless Chrome is blocked by a runtime browser policy, so no live visual browser run was possible here. Layout and responsiveness were verified by CSS inspection (media queries, grid rules) plus DOM tests. jsdom cannot navigate between pages, so cross-page links are verified by their `href` values and the booking pre-fill is verified by loading `booking.html?plan=…` directly. All behaviour below was executed, not assumed.
 
 ---
 
@@ -39,7 +39,7 @@
 
 | TC-ID | Test Case | Expected Result | Actual Result | Status |
 |-------|-----------|-----------------|---------------|--------|
-| TC-01 | Navbar renders with 8 links | Navbar visible; Home, Services, Albums, Gallery, Estimator, Reviews, Contact, Login; every `href="#…"` matches a section id | 8 links found; all anchors resolve | ✅ PASS |
+| TC-01 | Navbar renders with 9 links on every page | Navbar visible on all 8 pages + login; Home, Services, Albums, Gallery, Estimator, Why Us, Reviews, Contact, Login; every href points to a real page or `#contact` | 9 links on every page; all hrefs resolve | ✅ PASS |
 | TC-02 | Hamburger opens and closes menu | Click adds `.open` to nav links; second click removes it | Menu opens on click, closes on second click | ✅ PASS |
 
 ---
@@ -49,7 +49,7 @@
 | TC-ID | Test Case | Expected Result | Actual Result | Status |
 |-------|-----------|-----------------|---------------|--------|
 | TC-03 | Hero renders with photo and stats | `#home` present; hero image loads; stats 100+, 15+, 50+ visible | Section present; hero URL returns HTTP 200; all three stats render | ✅ PASS |
-| TC-04 | Hero CTAs link correctly | "Book Your Date" → #booking, "View Packages" → #services | Both anchors resolve | ✅ PASS |
+| TC-04 | Hero CTAs link correctly | "Book Your Date" → booking.html, "View Packages" → services.html | Both hrefs correct | ✅ PASS |
 
 ---
 
@@ -58,7 +58,7 @@
 | TC-ID | Test Case | Expected Result | Actual Result | Status |
 |-------|-----------|-----------------|---------------|--------|
 | TC-05 | 4 service cards with correct prices | Wedding ₹65,000 · Pre-Wedding ₹25,000 · Seemantha ₹15,000 · Gruhapravesha ₹15,000 | 4 cards found; all prices correct | ✅ PASS |
-| TC-06 | "Select Plan" pre-fills booking form | Clicking Gold Album sets the event field | Event field = "Gold Album" | ✅ PASS |
+| TC-06 | "Select Plan" pre-fills booking form | Gold Album card links to booking.html?plan=Gold Album; opening that URL sets the event field | Link href correct; event field = "Gold Album" | ✅ PASS |
 
 ---
 
@@ -106,8 +106,8 @@
 
 | TC-ID | Test Case | Expected Result | Actual Result | Status |
 |-------|-----------|-----------------|---------------|--------|
-| TC-19 | Static checks pass | Every file under 25 KB; HTML parses clean; JS valid; CSS braces balanced and every class defined | Largest file 16,358 bytes; 0 HTML errors; `node --check` passes; 109/109 braces; 46/46 classes | ✅ PASS |
-| TC-20 | Project links present, no JS errors | Sai LinkedIn + GitHub and client LinkedIn in footer; script runs without throwing | All 3 links found; 0 errors in DOM run | ✅ PASS |
+| TC-19 | Static checks pass | Every file under 25 KB; HTML parses clean; JS valid; CSS braces balanced and every class defined | Largest file 17,677 bytes; 0 HTML errors across 9 pages; `node --check` passes; 126/126 braces; 53/53 classes; 34/34 ids | ✅ PASS |
+| TC-20 | Project links present, no JS errors | Sai LinkedIn + GitHub and client LinkedIn in footer on every page; script runs without throwing | All 3 links found on every page; 0 errors in DOM runs | ✅ PASS |
 
 ---
 
@@ -129,4 +129,4 @@
 
 ---
 
-*Test Cases — VriddhiFilms Studio v1.0 — 1 December 2026*
+*Test Cases — VriddhiFilms Studio v1.0 — 4 December 2026*

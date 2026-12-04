@@ -25,7 +25,7 @@
 
 ## 1. EXECUTIVE SUMMARY
 
-VriddhiFilms Studio is a fully responsive, single-page web application built for a photo & cinema studio in Shivamogga, Karnataka. It works as a complete digital storefront — showcasing four services (traditional wedding, pre-wedding, Seemantha baby shower, Gruhapravesha house warming), three signature album tiers, an interactive package price estimator, real-work gallery, client testimonials, and a booking portal with confirmation.
+VriddhiFilms Studio is a fully responsive, multi-page website (8 pages, one per section) built for a photo & cinema studio in Shivamogga, Karnataka. It works as a complete digital storefront — showcasing four services (traditional wedding, pre-wedding, Seemantha baby shower, Gruhapravesha house warming), three signature album tiers, an interactive package price estimator, real-work gallery, client testimonials, and a booking portal with confirmation.
 
 The site is built with pure HTML/CSS/JavaScript (no frameworks, no build tools), making it ultra-lightweight, fast-loading, and deployable instantly to Vercel via GitHub — the same pattern as the reference project this submission is modelled on.
 
@@ -36,7 +36,14 @@ The site is built with pure HTML/CSS/JavaScript (no frameworks, no build tools),
 ```
 vriddhifilms-studio/
 │
-├── index.html              ← Complete website (~700 lines)
+├── index.html              ← Home page (hero + trust bar)
+├── services.html           ← Services (4 service cards)
+├── albums.html             ← Signature Albums (3 tiers)
+├── gallery.html            ← Gallery (4 sample frames + lightbox)
+├── estimator.html          ← Price Estimator + reference table
+├── why-us.html             ← Why Families Choose Us
+├── reviews.html            ← Client testimonials
+├── booking.html            ← Booking form + confirmation
 ├── login.html              ← Login / sign-up page + My Bookings
 ├── auth.js                 ← Supabase Auth: sign up, sign in, bookings
 ├── supabase-config.js      ← Supabase Project URL + anon key (edit this)
@@ -49,13 +56,13 @@ vriddhifilms-studio/
 │
 ├── client-requirements/
 │   └── CLIENT_REQUIREMENTS.md  ← Functional & non-functional requirements
-├── TEST_CASE_REPORT.md     ← 52 test cases across 9 modules
+├── TEST_CASE_REPORT.md     ← 63 test cases across 8 modules
 ├── TEST_CASES_20.md        ← 20 test cases (short version)
 ├── PROMPT_RECORD.md        ← Step-by-step AI prompt history
 ├── PROJECT_OVERVIEW.md     ← This document
 │
 └── Submission zips (6 separate zips, not one combined zip):
-    ├── VriddhiFilms-Studio-Website.zip ← Website code (index.html, login.html, auth.js, supabase-config.js, style.css, script.js, vercel.json, README.md)
+    ├── VriddhiFilms-Studio-Website.zip ← Website code (8 pages + login.html, auth.js, supabase-config.js, style.css, script.js, vercel.json, README.md)
     ├── VriddhiFilms-Studio-Client-Requirements.zip ← Extra client-requirement file (client-requirements/CLIENT_REQUIREMENTS.md)
     ├── VriddhiFilms-Studio-Reports.zip ← PROJECT_OVERVIEW.md + TEST_CASE_REPORT.md
     ├── VriddhiFilms-Studio-Prompt-Record.zip ← PROMPT_RECORD.md
@@ -63,12 +70,14 @@ vriddhifilms-studio/
     └── VriddhiFilms-Studio-Supabase-Backend.zip ← login.html + auth.js + supabase-config.js + supabase-schema.sql + SUPABASE_SETUP.md
 ```
 
-**Total codebase:** ~46.6 KB of code (`index.html` + `login.html` + `auth.js` + `supabase-config.js` + `style.css` + `script.js` + `vercel.json`) and ~99.9 KB for the whole submission including docs — zero dependencies, no npm, no build step.
+**Total codebase:** ~66.8 KB of code (8 pages + `login.html` + `auth.js` + `supabase-config.js` + `style.css` + `script.js` + `vercel.json`) and ~132 KB for the whole submission including docs — zero dependencies, no npm, no build step.
 **File-size rule:** every file in this submission is under 25 KB. One zip of everything is just over 27 KB, so the submission is delivered as 6 separate zips, each under 25 KB (same as the reference submission's multi-zip format).
 
 ---
 
 ## 3. WEBSITE ARCHITECTURE
+
+The site is 8 separate pages — one per box below — sharing one navbar, one footer, one stylesheet and one script. The navbar links to every page; "Select Plan" / "Get Quote" buttons are real links to `booking.html?plan=…`, which pre-fills the event field. The login page is a 9th page. Each page runs only the JavaScript its own elements need (the script guards every feature by element presence).
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -264,7 +273,7 @@ Base URL pattern: `https://images.unsplash.com/<id>?w=600&q=80&auto=format&fit=c
 {"builds": [{"src": "**", "use": "@vercel/static"}], "version": 2}
 ```
 
-**Key point:** `"src": "**"` serves every file (HTML, CSS, JS). Restricting the build source to `index.html` alone would leave `style.css` and `script.js` out of the deployment and render an unstyled page.
+**Key point:** `"src": "**"` serves every file (HTML, CSS, JS). Restricting the build source to `index.html` alone would leave `style.css` and `script.js` out of the deployment and render an unstyled page. Each page file (`services.html`, `albums.html`, …) is served directly at its own URL — no rewrite rules are needed.
 
 ### Deployment Steps
 1. Create a new GitHub repo (e.g. `SAISUJAY-PROG/vriddhifilms-studio`) and push this folder to it (branch: `main`) — no such repo exists yet, so this step creates it
@@ -304,16 +313,16 @@ Edit `:root` variables in `style.css`:
 ```
 
 ### Change Prices
-Search `₹35,000`, `₹65,000`, `₹1,10,000` in `index.html` and the base values in `script.js` (`estimate()`), and update both.
+Search `₹35,000`, `₹65,000`, `₹1,10,000` in `services.html`, `albums.html` and `estimator.html` and the base values in `script.js` (`estimate()`), and update both.
 
 ### Change Images
-Replace Unsplash URLs in `index.html` with your own hosted images:
+Replace Unsplash URLs in the page files (`index.html`, `services.html`, `albums.html`, `gallery.html`, `why-us.html`) with your own hosted images:
 ```html
 <img src="YOUR_IMAGE_URL_HERE" alt="description" />
 ```
 
 ### Change Business Info
-Search for phone/address/Instagram strings in `index.html` and update.
+Search for phone/address/Instagram strings in the page files — the footer is shared across every page, so updating one updates the pattern for all.
 
 ### Add Real Form Submission
 In `script.js`, replace the booking `submit` handler's confirmation block with a `fetch()` POST to a backend API or a form service (Formspree, EmailJS, etc.)

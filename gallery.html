@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gallery — VriddhiFilms Studio, Shivamogga</title>
+<meta name="description" content="Sample frames from VriddhiFilms Studio, Shivamogga — wedding, pre-wedding, ceremony and reception.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav" id="top">
+  <a class="logo" href="index.html">📷 Vriddhi<span>Films</span></a>
+  <nav class="links" id="navLinks">
+    <a href="index.html">Home</a><a href="services.html">Services</a><a href="albums.html">Albums</a><a href="gallery.html" class="active">Gallery</a><a href="estimator.html">Estimator</a><a href="why-us.html">Why Us</a><a href="reviews.html">Reviews</a><a href="#contact">Contact</a><a href="login.html" id="authLink">Login</a>
+  </nav>
+  <a class="btn btn-sm" href="booking.html">Book Now</a>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+</header>
+
+<section class="section" id="gallery">
+  <p class="kick">Our Style</p><h2>Sample <i>Frames</i></h2><p class="lead">Celebration frames to show the style — the studio's own real work is on the live site and Instagram @vriddhifilms. Tap any photo to view it larger.</p>
+  <div class="grid g4 gal">
+    <figure class="rv"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&q=80&auto=format&fit=crop" alt="Bride and groom with bridesmaids" loading="lazy"><figcaption>Wedding</figcaption></figure>
+    <figure class="rv"><img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=600&q=80&auto=format&fit=crop" alt="Couple walking under palm trees" loading="lazy"><figcaption>Pre-Wedding</figcaption></figure>
+    <figure class="rv"><img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=600&q=80&auto=format&fit=crop" alt="Decorated wedding ceremony gazebo" loading="lazy"><figcaption>Ceremony</figcaption></figure>
+    <figure class="rv"><img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=600&q=80&auto=format&fit=crop" alt="Wedding aisle with flowers" loading="lazy"><figcaption>Reception</figcaption></figure>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="grid g3">
+    <div><a class="logo" href="index.html">📷 Vriddhi<span>Films</span></a><p>Framing Emotions, Crafting Timeless Stories. From Shivamogga to every corner of Karnataka.</p>
+    <p><a href="https://www.instagram.com/vriddhifilms/" target="_blank" rel="noopener">Instagram @vriddhifilms</a></p></div>
+    <div><h4>Studio</h4><p>Kuvempu Road, Mission Compound,<br>Shivamogga, Karnataka 577201</p>
+    <p>☎ +91 97432 74513<br>☎ +91 86180 97043<br>🕘 Mon–Sun: 9 AM – 9 PM</p></div>
+    <div><h4>Project Links</h4><p>Client — Harisha (Founder)<br><a href="https://www.linkedin.com/in/harish-v-b68223452/" target="_blank" rel="noopener">LinkedIn: Harish V</a></p>
+    <p>Developer — Sai Sujay P<br><a href="https://www.linkedin.com/in/saisujay-p/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/SAISUJAY-PROG" target="_blank" rel="noopener">GitHub</a></p>
+    <p><a href="https://vriddhifilms.netlify.app" target="_blank" rel="noopener">Live site: vriddhifilms.netlify.app</a></p></div>
+  </div>
+  <p class="copy">© 2026 VriddhiFilms Studio · Built by Sai Sujay P for Harisha · All photos: Unsplash (free licence)</p>
+</footer>
+
+<div class="lb" id="lightbox" hidden><button id="lbClose" aria-label="Close">✕</button><img id="lbImg" src="" alt="Gallery photo enlarged"></div>
+<button class="top" id="topBtn" aria-label="Back to top">↑</button>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="auth.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

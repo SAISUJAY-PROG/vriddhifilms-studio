@@ -186,6 +186,20 @@ This document records every prompt issued by the user during the development of 
 
 ---
 
+### STEP 12 — Split Into 8 Separate Pages
+
+**Prompt (User):**
+> *"make 8 separate pages"*
+
+**AI Actions Taken:**
+1. The single-page site was split into 8 pages, one per section: `index.html` (Home — hero + trust bar), `services.html`, `albums.html`, `gallery.html`, `estimator.html`, `why-us.html`, `reviews.html`, `booking.html` — plus the existing `login.html` (9 pages total). Every page shares one navbar, footer, stylesheet and script; the active nav link is set per page (the Book Now button is the active indicator on the booking page)
+2. `script.js` rewritten with per-page guards: each feature runs only where its elements exist (lightbox on gallery, estimator on estimator, booking form on booking). The old scroll-spy active-link logic was removed — the active link is now hardcoded per page
+3. "Select Plan" / "Get Quote" buttons are now real links to `booking.html?plan=…`, which pre-fills the event field (works even without JavaScript). The estimator's quote now shows a "Book This Package" link to `booking.html` instead of navigating away
+4. `vercel.json` needed no change — it serves every file, so each page is served directly at its own URL
+5. Tests rewritten for the multi-page site: 37/37 interaction tests + 20/20 auth tests pass; static audit 126/126 braces, 53/53 classes, 34/34 ids; all 9 pages parse cleanly. Test report grew to 63 cases (37 + 6 static checks + 20 auth). Committed and pushed to GitHub; Netlify redeploys automatically
+
+---
+
 ## TOOLS & TECHNOLOGIES USED
 
 | Tool | Purpose |
@@ -222,6 +236,7 @@ This document records every prompt issued by the user during the development of 
 | 4 Dec 2026 | Supabase backend + login page built and tested (20/20 auth tests, 32/32 interaction tests); 6th zip delivered |
 | 4 Dec 2026 | GitHub repo + Netlify site live (public); lightbox-on-load bug fixed (`.lb[hidden]{display:none}`) and redeployed |
 | 4 Dec 2026 | Section title bars restyled (gold kickers, italic gold key word, divider line) and redeployed |
+| 4 Dec 2026 | Site split into 8 separate pages (Home, Services, Albums, Gallery, Estimator, Why Us, Reviews, Booking) + login; 37/37 interaction + 20/20 auth tests pass, 63-case report |
 
 ---
 

@@ -1,6 +1,6 @@
 # VriddhiFilms Studio — Project Assignment
 
-Single-page static website for VriddhiFilms Studio (photo & cinema studio, Shivamogga, Karnataka), modelled on the AutoShield Pro reference submission.
+Multi-page static website (8 pages, one per section) for VriddhiFilms Studio (photo & cinema studio, Shivamogga, Karnataka), modelled on the AutoShield Pro reference submission.
 
 ## Run it
 
@@ -25,17 +25,25 @@ The studio's live production site is https://vriddhifilms.netlify.app/
 
 | File | Size | What it is |
 |------|------|-----------|
-| `index.html` | ~17 KB | Complete website |
+| `index.html` | ~4 KB | Home page (hero + trust bar) |
+| `services.html` | ~5 KB | Services (4 service cards) |
+| `albums.html` | ~4 KB | Signature Albums (3 tiers) |
+| `gallery.html` | ~4 KB | Gallery (4 sample frames + lightbox) |
+| `estimator.html` | ~5 KB | Price Estimator + reference table |
+| `why-us.html` | ~4 KB | Why Families Choose Us |
+| `reviews.html` | ~4 KB | Client testimonials |
+| `booking.html` | ~5 KB | Booking form + confirmation |
 | `login.html` | ~4 KB | Login / sign-up page + My Bookings |
 | `auth.js` | ~8 KB | Supabase Auth: sign up, sign in, bookings |
 | `supabase-config.js` | ~1 KB | Your Supabase Project URL + anon key — edit this |
-| `style.css` | ~9 KB | All styling (warm dark theme) |
-| `script.js` | ~5 KB | Estimator, booking, lightbox, nav |
+| `style.css` | ~10 KB | All styling (warm dark theme) |
+| `script.js` | ~8 KB | Estimator, booking, lightbox, nav |
 | `vercel.json` | 60 B | Deployment config |
 | `client-requirements/CLIENT_REQUIREMENTS.md` | ~6 KB | Client requirements + acceptance criteria |
-| `TEST_CASE_REPORT.md` | ~8 KB | 44 test cases, all passed |
-| `PROMPT_RECORD.md` | ~8 KB | Step-by-step prompt history |
-| `PROJECT_OVERVIEW.md` | ~14 KB | Full project report |
+| `TEST_CASE_REPORT.md` | ~12 KB | 63 test cases, all passed |
+| `TEST_CASES_20.md` | ~7 KB | 20 test cases (short version), all passed |
+| `PROMPT_RECORD.md` | ~16 KB | Step-by-step prompt history |
+| `PROJECT_OVERVIEW.md` | ~19 KB | Full project report |
 
 Every file is under 25 KB.
 
