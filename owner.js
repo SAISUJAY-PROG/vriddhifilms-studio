@@ -77,6 +77,26 @@
       });
     }
 
+    function loadReviews() {
+      var grid = document.getElementById('adminReviews');
+      var rcount = document.getElementById('adminReviewsCount');
+      function paint(rows) {
+        rcount.textContent = rows.length + (rows.length === 1 ? ' review' : ' reviews') + ' posted by visitors';
+        grid.innerHTML = rows.length ? rows.map(function (r) {
+          var n = Math.max(1, Math.min(5, parseInt(r.rating, 10) || 5));
+          return '<article class="card rv"><div class="pad"><p class="stars">' +
+            '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n) + '</p><p>“' + esc(r.review) +
+            '”</p><p class="who">— ' + esc(r.name) + (r.meta ? ' · ' + esc(r.meta) : '') + '</p></div></article>';
+        }).join('') : '<p class="muted">No reviews posted yet.</p>';
+      }
+      VF_AUTH.getReviews().then(function (rows) {
+        if (rows !== null) { paint(rows); return; }
+        var local = [];
+        try { local = JSON.parse(localStorage.getItem('vf_reviews') || '[]'); } catch (e) { local = []; }
+        paint(local);
+      });
+    }
+
     function render(session) {
       if (!session) { show('login'); return; }
       if (!VF_AUTH.isAdmin(session.user)) { show('denied'); return; }
@@ -84,6 +104,7 @@
         (session.user.user_metadata && session.user.user_metadata.full_name) || session.user.email;
       show('dash');
       load();
+      loadReviews();
     }
 
     form.addEventListener('submit', function (e) {
@@ -125,7 +146,7 @@
     });
 
     search.addEventListener('input', renderRows);
-    document.getElementById('adminRefresh').addEventListener('click', load);
+    document.getElementById('adminRefresh').addEventListener('click', function () { load(); loadReviews(); });
     document.getElementById('adminLogout').addEventListener('click', function () {
       VF_AUTH.signOut().then(function () { allRows = []; show('login'); });
     });

@@ -285,6 +285,14 @@ This document records every prompt issued by the user during the development of 
 
 ---
 
+### STEP 25 — Admin Sees Visitor Reviews
+
+**Prompt (User):** *"add reveiw should be in user website and admin should see the reveiw"*
+
+**AI Actions Taken:** Admin dashboard gained a "Customer Reviews" section listing every review posted on the reviews page (stars, text, name), refreshed with the bookings. Final: 49/49 + 41/41 tests; report 95 cases
+
+---
+
 ## TOOLS & TECHNOLOGIES USED
 
 | Tool | Purpose |
@@ -330,7 +338,7 @@ This document records every prompt issued by the user during the development of 
 | 4 Dec 2026 | Forgot password + Continue with Google added; 83-case report |
 | 4 Dec 2026 | Navbar no longer overlaps body text; name field added to sign-in too; 85-case report |
 | 4 Dec 2026 | Admin login + dashboard; responsive wrapping; GitHub Pages demo mirror (Netlify credits out) |
-| 4 Dec 2026 | Add Your Review form; name on admin login; owner.js split; 94-case report |
+| 4 Dec 2026 | Add Your Review form; name on admin login; owner.js split; 95-case report |
 
 ---
 

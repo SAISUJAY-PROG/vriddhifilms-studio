@@ -57,7 +57,7 @@ vriddhifilms-studio/
 │
 ├── client-requirements/
 │   └── CLIENT_REQUIREMENTS.md  ← Functional & non-functional requirements
-├── TEST_CASE_REPORT.md     ← 94 test cases across 8 modules
+├── TEST_CASE_REPORT.md     ← 95 test cases across 8 modules
 ├── TEST_CASES_20.md        ← 20 test cases (short version)
 ├── PROMPT_RECORD.md        ← Step-by-step AI prompt history
 ├── PROJECT_OVERVIEW.md     ← This document
@@ -353,7 +353,7 @@ In `script.js`, replace the booking `submit` handler's confirmation block with a
 - [ ] Fully automatic WhatsApp confirmation (WhatsApp Business API — needs the studio's Business account, no tap from the customer)
 - [x] Admin bookings page on the website (`bookings.html` — owner-only, shows the full bookings table from Supabase)
 - [x] Admin login + dashboard (`admin.html` — owner-only sign-in with name field, booking stats, search)
-- [x] Add Your Review form on the reviews page (star rating, Supabase `reviews` table + browser fallback)
+- [x] Add Your Review form on the reviews page (star rating, Supabase `reviews` table + browser fallback); admin dashboard lists visitor reviews
 - [ ] Client login / gallery delivery portal
 - [ ] Google Maps embed for studio directions
 - [ ] Kannada language toggle

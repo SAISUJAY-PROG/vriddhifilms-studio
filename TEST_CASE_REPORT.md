@@ -8,8 +8,8 @@
 **Test Date:** 4 December 2026
 **Tester:** Sai Sujay P (developer) + automated DOM test suite
 **Test Type:** Functional, UI, Responsive (CSS inspection), Integration, Static
-**Total Test Cases:** 94
-**Passed:** 94 | **Failed:** 0
+**Total Test Cases:** 95
+**Passed:** 95 | **Failed:** 0
 
 ---
 
@@ -24,7 +24,7 @@
 
 | Parameter | Value |
 |-----------|-------|
-| DOM test runner | jsdom 24 on Node.js v24 (49 interaction assertions + 40 auth assertions against a mocked Supabase client) |
+| DOM test runner | jsdom 24 on Node.js v24 (49 interaction assertions + 41 auth assertions against a mocked Supabase client) |
 | Static checks | Python HTML parser, CSS brace/class audit, JS `node --check` |
 | Link checks | HTTP HEAD on all 13 Unsplash image URLs (all 200) |
 | Browsers (code target) | Chrome 130+, Firefox 132+, Safari 17+, Edge 130+ |
@@ -184,6 +184,7 @@
 | TC-92 | Visitor posts a review | Fill Add Your Review form with 4 stars, submit | Review appears with ★★★★☆ | ✅ PASS |
 | TC-93 | Empty review rejected | Submit review form blank | Error shown, nothing posted | ✅ PASS |
 | TC-94 | Name at admin login updates profile | Type a name on the admin login form | Dashboard welcome + profile show it | ✅ PASS |
+| TC-95 | Admin sees visitor reviews | Open admin dashboard after a review is posted | Customer Reviews section lists it with stars | ✅ PASS |
 
 ---
 
@@ -198,8 +199,8 @@
 | Booking Form | 11 | 11 | 0 |
 | Gallery Lightbox | 2 | 2 | 0 |
 | Static Checks | 8 | 8 | 0 |
-| Supabase Auth & Backend | 43 | 43 | 0 |
-| **TOTAL** | **94** | **94** | **0** |
+| Supabase Auth & Backend | 44 | 44 | 0 |
+| **TOTAL** | **95** | **95** | **0** |
 
 ### Overall Result: ✅ ALL TESTS PASSED
 
