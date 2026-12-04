@@ -19,7 +19,7 @@ python3 -m http.server 8000
 3. Build Command: *(empty)* · Output Directory: *(empty)*
 4. Deploy — live in ~30 seconds. (`vercel.json` serves all files.)
 
-The studio's live production site is https://vriddhifilms.netlify.app/
+This assignment's demo is live at https://vriddhifilms-studio.vercel.app/ (admin: https://vriddhifilms-studio.vercel.app/admin.html). The studio's live production site is https://vriddhifilms.netlify.app/
 
 ## Files
 
@@ -43,7 +43,7 @@ The studio's live production site is https://vriddhifilms.netlify.app/
 | `script.js` | ~8 KB | Estimator, booking, lightbox, nav |
 | `vercel.json` | 60 B | Deployment config |
 | `client-requirements/CLIENT_REQUIREMENTS.md` | ~6 KB | Client requirements + acceptance criteria |
-| `TEST_CASE_REPORT.md` | ~16 KB | 94 test cases, all passed |
+| `TEST_CASE_REPORT.md` | ~17 KB | 95 test cases, all passed |
 | `TEST_CASES_20.md` | ~7 KB | 20 test cases (short version), all passed |
 | `PROMPT_RECORD.md` | ~16 KB | Step-by-step prompt history |
 | `PROJECT_OVERVIEW.md` | ~19 KB | Full project report |

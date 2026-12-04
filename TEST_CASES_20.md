@@ -4,7 +4,8 @@
 ---
 
 **Project:** VriddhiFilms Studio
-**Live URL:** https://vriddhifilms.netlify.app/
+**Demo URL (this assignment):** https://vriddhifilms-studio.vercel.app/ (admin: https://vriddhifilms-studio.vercel.app/admin.html)
+**Client live site:** https://vriddhifilms.netlify.app/
 **Test Date:** 4 December 2026
 **Tester:** Sai Sujay P (developer) + automated DOM test suite
 **Test Type:** Functional, UI, Responsive (CSS inspection), Integration, Static
@@ -16,7 +17,8 @@
 ## PROJECT LINKS
 
 - Developer — Sai Sujay P: LinkedIn https://www.linkedin.com/in/saisujay-p/ · GitHub https://github.com/SAISUJAY-PROG
-- Live website: https://vriddhifilms.netlify.app/
+- Demo website (this assignment): https://vriddhifilms-studio.vercel.app/
+- Client live website: https://vriddhifilms.netlify.app/
 
 ---
 

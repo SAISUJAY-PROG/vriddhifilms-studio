@@ -5,7 +5,8 @@
 
 **Project Name:** VriddhiFilms Studio
 **Version:** 1.0
-**Live URL:** https://vriddhifilms.netlify.app/
+**Demo URL (this assignment):** https://vriddhifilms-studio.vercel.app/ (admin: https://vriddhifilms-studio.vercel.app/admin.html)
+**Client live site:** https://vriddhifilms.netlify.app/
 **Delivery Date:** 1 December 2026
 **Type:** Static Responsive Web Application
 **Tech Stack:** HTML5 · CSS3 · Vanilla JavaScript · Vercel
