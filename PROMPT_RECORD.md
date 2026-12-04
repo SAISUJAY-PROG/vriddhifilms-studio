@@ -243,8 +243,8 @@ This document records every prompt issued by the user during the development of 
 > *"make the booking table to come even in website"*
 
 **AI Actions Taken:**
-1. Added an owner-only Bookings page (`bookings.html`) showing the full bookings table on the website itself — every booking (ref, name, phone, email, event, date, slot, place, guests, notes, booked-on), newest first, with a total count — instead of only in the Supabase dashboard. The "Bookings" navbar link appears only when the owner account is signed in; everyone else sees a "studio owner only" gate message, so customer details are never exposed publicly
-2. The real lock is in the database: a new Row Level Security policy, "Owner can view all bookings" (`using (auth.jwt() ->> 'email' = 'psaisujay0420@gmail.com')`), lets only the owner account read every row — customers still only see their own. The owner email(s) live in `ADMIN_EMAILS` in `supabase-config.js` (page gate) and in the policy in `supabase-schema.sql` (enforcement); both must match. The policy was applied to the live project via the dashboard SQL Editor
+1. Added an owner-only Bookings page (`bookings.html`) showing the full bookings table on the website itself — every booking (ref, name, phone, email, event, date, slot, place, guests, notes, booked-on), newest first, with a count — instead of only in the Supabase dashboard. The "Bookings" navbar link appears only when the owner is signed in; everyone else sees a "studio owner only" gate, so customer details are never public
+2. The real lock is in the database: a new RLS policy, "Owner can view all bookings" (`using (auth.jwt() ->> 'email' = 'psaisujay0420@gmail.com')`), lets only the owner read every row — customers still see only their own. Owner email(s) live in `ADMIN_EMAILS` in `supabase-config.js` (page gate) and in the policy in `supabase-schema.sql` (enforcement); both must match. Applied to the live project via the SQL Editor
 3. Verified: 43/43 interaction + 29/29 auth tests pass (new TC-74–77: page structure, non-owners gated, owner sees all bookings, nav link owner-only); static audit 129/129 braces, 55/55 classes, 42/42 ids. Report grew to 77 cases. Committed and pushed; Netlify redeploys automatically
 
 ---
@@ -255,8 +255,8 @@ This document records every prompt issued by the user during the development of 
 > *"i am not able enter my full name"*
 
 **AI Actions Taken:**
-1. Root cause: the Full Name field is a `<label>` inside `.auth-box`, and `.auth-box label{display:block}` beat the browser's `[hidden]` rule — so on the Sign In tab the field showed but was disabled (same bug class as the Step 12 lightbox). Fixed with a global `[hidden]{display:none!important}` rule at the end of `style.css`, so hidden always hides everywhere. The field now appears only on Create Account, enabled; sign-in stays email + password only
-2. Verified: 44/44 interaction + 29/29 auth tests pass (new TC-78 checks the field's computed style is truly `display:none` on sign-in — the attribute alone had hidden this bug before); audit 130/130 braces. Report grew to 78 cases. Committed and pushed; Netlify redeploys automatically
+1. Root cause: the Full Name field is a `<label>` in `.auth-box`, and `.auth-box label{display:block}` beat the browser's `[hidden]` rule — so on Sign In it showed but was disabled (same bug class as the Step 12 lightbox). Fixed with a global `[hidden]{display:none!important}` at the end of `style.css`. The field now appears only on Create Account, enabled; sign-in stays email + password
+2. Verified: 44/44 interaction + 29/29 auth tests pass (new TC-78 checks computed style is truly `display:none` on sign-in); audit 130/130 braces. Report grew to 78 cases. Committed and pushed; Netlify redeploys automatically
 
 ---
 
@@ -271,8 +271,7 @@ This document records every prompt issued by the user during the development of 
 | Google Fonts CDN | Playfair Display + Inter fonts |
 | Unsplash CDN | All wedding & photography images |
 | Supabase JS client (CDN v2) | Auth + database calls from the browser |
-| Supabase Auth | Email + password sign up / sign in / sessions |
-| Supabase Postgres | `bookings` table + Row Level Security |
+| Supabase Auth + Postgres | Sign up / sign in / sessions; `bookings` table + RLS |
 | jsdom 24 + Node.js v24 | Automated DOM interaction tests |
 | Python | HTML parsing, CSS audit, image verification |
 | Git | Version control |
@@ -300,9 +299,9 @@ This document records every prompt issued by the user during the development of 
 | 4 Dec 2026 | Login fixed (blank buttons), Full Name on sign-up, real Supabase configured; 68-case report |
 | 4 Dec 2026 | Sign-up returns to login page (email + password only); 71-case report |
 | 4 Dec 2026 | "Send booking details on WhatsApp" button to Harisha's +91 97432 74513; 73-case report |
-| 4 Dec 2026 | Owner-only Bookings page — full table on the website when owner signed in; 77-case report |
+| 4 Dec 2026 | Owner-only Bookings page — full table on the website for the owner; 77-case report |
 | 4 Dec 2026 | Full Name field no longer shows locked on sign-in (`[hidden]` CSS fix); 78-case report |
 
 ---
 
-*Prompt Record — VriddhiFilms Studio v1.0 — Muse Session, 1 December 2026*
+*Prompt Record — VriddhiFilms Studio v1.0 — Muse, 1 Dec 2026*
