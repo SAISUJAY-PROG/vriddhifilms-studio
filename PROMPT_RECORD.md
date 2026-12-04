@@ -282,7 +282,7 @@ This document records every prompt issued by the user during the development of 
 
 **Prompt (User):** *"in login page add name also"*
 
-**AI Actions Taken:** Full Name now shows on Sign In as well as Create Account — required to create an account, optional on sign-in; a name typed at sign-in becomes the account's profile name (`updateUser`), so the welcome line and nav use it. Verified: 46/46 interaction + 34/34 auth tests pass (TC-78/85); audit 136/136 braces, 59/59 classes, 57/57 ids. Report grew to 85 cases. Committed and pushed; Netlify redeploys automatically
+**AI Actions Taken:** Full Name now shows on Sign In as well as Create Account — required to create, optional on sign-in; a name typed at sign-in becomes the profile name (`updateUser`). Verified: 46/46 interaction + 34/34 auth tests pass (TC-78/85); audit 136/136 braces, 59/59 classes, 57/57 ids. Report grew to 85 cases. Committed and pushed; Netlify redeploys automatically
 
 ---
 
