@@ -272,7 +272,7 @@ This document records every prompt issued by the user during the development of 
 | Unsplash CDN | All wedding & photography images |
 | Supabase JS client (CDN v2) | Auth + database calls from the browser |
 | Supabase Auth + Postgres | Sign up / sign in / sessions; `bookings` table + RLS |
-| jsdom 24 + Node.js v24 | Automated DOM interaction tests |
+| jsdom 24 + Node.js v24 | Automated DOM tests |
 | Python | HTML parsing, CSS audit, image verification |
 | Git | Version control |
 | GitHub (SAISUJAY-PROG) | Remote repository |
