@@ -3,13 +3,15 @@
 
 The website now has a real backend: **Supabase Auth** (email + password login) and a **Postgres `bookings` table** that stores every booking against the logged-in user. The login page is `login.html`; booking a date requires an account.
 
+> **Already done (4 Dec 2026):** the live project "vriddhifilms-studio" (Mumbai, ap-south-1) is created, `supabase-config.js` holds its real URL + anon key, the `bookings` table + RLS are live, and email confirmation is OFF. The steps below are kept as a record of how it was set up — no action needed.
+
 ---
 
 ## 1. Create a free Supabase project (5 minutes)
 
 1. Go to https://supabase.com/dashboard and sign in (Google or GitHub is fine).
 2. **New project** → name it `vriddhifilms` → set a database password (save it somewhere) → pick the closest region → **Create new project**. Wait ~1 minute for it to start.
-3. In the project, open **SQL Editor** → **New query** → paste the whole of `supabase-schema.sql` → **Run**. You should see "Success. No rows returned" — the `bookings` table is now live.
+3. In the project, open **SQL Editor** → **New query** → paste the whole of `supabase-schema.sql` → **Run**. You should see "Success. No rows returned" — the `bookings` table is now live. (The file ends with a `GRANT … TO authenticated` — tables created by raw SQL get no role grants by default, and without it even signed-in users get "permission denied for table bookings".)
 
 ## 2. Connect the website to your project
 

@@ -32,3 +32,9 @@ drop policy if exists "Users can view their own bookings" on public.bookings;
 create policy "Users can view their own bookings"
   on public.bookings for select
   using (auth.uid() = user_id);
+
+-- Tables created by raw SQL get NO role grants by default, so without this
+-- even a signed-in user gets "permission denied for table bookings" (42501).
+-- RLS still decides who sees what: anonymous users get nothing, because
+-- auth.uid() is null for them and both policies above fail.
+grant select, insert on table public.bookings to authenticated;

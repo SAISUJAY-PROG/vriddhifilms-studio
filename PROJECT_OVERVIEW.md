@@ -130,7 +130,7 @@ The site has a real backend on Supabase — no server code, no build step:
 | Database | `supabase-schema.sql` | `bookings` table + Row Level Security policies |
 | Setup guide | `SUPABASE_SETUP.md` | Create the free project, run the SQL, paste the keys (5 minutes) |
 
-**Auth flow:** sign up (full name + email + password — the name is stored in the user's profile) → Supabase creates the user in `auth.users` → sign in returns a session (stored in the browser) → booking inserts a row with `user_id` = that user → Row Level Security means a user can only insert and read their own rows, even though the anon key is public. Booking a date requires an account: guests are sent to `login.html` and their filled form is restored afterwards. Until Supabase is configured (placeholders still in `supabase-config.js`), the site works exactly as before — booking confirms locally and the login page shows a setup notice.
+**Auth flow:** sign up (full name + email + password — the name is stored in the user's profile) → Supabase creates the user in `auth.users` → sign in returns a session (stored in the browser) → booking inserts a row with `user_id` = that user → Row Level Security means a user can only insert and read their own rows, even though the anon key is public. Booking a date requires an account: guests are sent to `login.html` and their filled form is restored afterwards. The live project is configured (see `supabase-config.js`) — booking saves to Supabase and the login page shows no setup warning.
 
 ---
 
