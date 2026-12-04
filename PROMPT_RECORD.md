@@ -161,6 +161,31 @@ This document records every prompt issued by the user during the development of 
 
 ---
 
+### STEP 10 — GitHub + Netlify Deploy, Lightbox Fix
+
+**Prompt (User):**
+> *"connect it to github and upload in netlify"*
+
+**AI Actions Taken:**
+1. Set up a local git repo in the project folder (15 files, commit 4c776e5) and connected GitHub with `gh auth login --web` — Sai entered the device code himself
+2. Created public repo `SAISUJAY-PROG/vriddhifilms-studio` on GitHub and pushed main
+3. Deployed to Netlify as a NEW site imported from GitHub (branch main, no build command, publish directory = repo root) and renamed it to `vriddhifilms-studio` → https://vriddhifilms-studio.netlify.app. The existing client site `vriddhifilms.netlify.app` was not touched. Netlify created the new site Private by default (401 to visitors); Sai chose to make it Public and visibility was changed at 10:36 IST — home + login pages verified loading without sign-in (HTTP 200)
+4. **Lightbox bug (found by Sai on the live site):** the gallery lightbox opened on page load showing a broken image and the text "Gallery photo enlarged". Root cause: `.lb{display:flex}` in `style.css` overrides the browser's `[hidden]{display:none}` rule, so the overlay was always visible. Fixed with `.lb[hidden]{display:none}`; verified in jsdom with the real stylesheet (display:none on load, flex on click, none after Esc) and 32/32 interaction + 20/20 auth tests still pass. The earlier tests only checked the `hidden` attribute, not the computed style — that is why it slipped through. Fix committed (69c40f5) and pushed; Netlify redeploys automatically
+
+---
+
+### STEP 11 — Section Title Bars Restyled
+
+**Prompt (User):**
+> *"maKe the title bars more something good"*
+
+**AI Actions Taken:**
+1. Every section title now has a premium "title bar" treatment: a small gold uppercase kicker above the heading (What We Do / Heirloom Albums / Our Style / Plan & Price / Why Us / Kind Words / Reserve Your Date, plus Member Access on the login page), the key word of each heading in gold italic Playfair, and a short gold divider line under the heading
+2. CSS added in `style.css`: `.kick` (gold, letter-spaced, uppercase), `.section h2 i` (gold italic), `.section h2::after` (64px gold gradient divider) — no new dependencies, same warm dark theme
+3. Verified: 8 kickers + 8 italic headings present, all 53 classes defined in CSS, braces 125/125, ids 35/35; 32/32 interaction + 20/20 auth tests still pass. Committed and pushed to GitHub; Netlify redeploys automatically
+
+---
+
 ## TOOLS & TECHNOLOGIES USED
 
 | Tool | Purpose |
@@ -195,6 +220,8 @@ This document records every prompt issued by the user during the development of 
 | 1 Dec 2026, 20:10 | Extra zip with 20 test cases created and delivered (5-zip submission) |
 | 1 Dec 2026, 20:15 | GitHub + LinkedIn added to both test files; Reports, Test-Cases and Prompt-Record zips updated |
 | 4 Dec 2026 | Supabase backend + login page built and tested (20/20 auth tests, 32/32 interaction tests); 6th zip delivered |
+| 4 Dec 2026 | GitHub repo + Netlify site live (public); lightbox-on-load bug fixed (`.lb[hidden]{display:none}`) and redeployed |
+| 4 Dec 2026 | Section title bars restyled (gold kickers, italic gold key word, divider line) and redeployed |
 
 ---
 

@@ -120,6 +120,8 @@
 | TC-37 | Responsive breakpoints exist | Media queries at 1024px & 768px | 2 `@media` rules in CSS | ✅ PASS |
 | TC-38 | Mobile menu rule | `.links` hidden, hamburger shown ≤768px | Rules present in CSS | ✅ PASS |
 
+**Note (4 Dec 2026):** the lightbox was opening on page load on the live Netlify site — `.lb{display:flex}` in the CSS was overriding the `hidden` attribute, so the overlay showed with an empty image ("Gallery photo enlarged"). Fixed with `.lb[hidden]{display:none}` in `style.css`; verified in jsdom with the real stylesheet applied (display:none on load, flex after clicking a gallery photo, none after Esc). The automated tests above only check the `hidden` attribute, not the computed style, which is why this slipped through.
+
 ---
 
 ## MODULE 8: PERFORMANCE, LINKS & STATIC CHECKS
@@ -129,7 +131,7 @@
 | TC-39 | Every file under 25 KB | index.html, style.css, script.js, auth.js, login.html, docs ≤ 25,000 bytes | Largest file 16,554 bytes | ✅ PASS |
 | TC-40 | HTML parses cleanly | No unclosed tags / stray closers | 0 errors (Python parser) | ✅ PASS |
 | TC-41 | JS syntax valid | `node --check` passes | Pass | ✅ PASS |
-| TC-42 | CSS complete | Braces balanced; every HTML class defined; every JS id exists | 121/121 braces, 52/52 classes, 35/35 ids | ✅ PASS |
+| TC-42 | CSS complete | Braces balanced; every HTML class defined; every JS id exists | 125/125 braces, 53/53 classes, 35/35 ids | ✅ PASS |
 | TC-43 | Project links present | Sai LinkedIn + GitHub, client LinkedIn in footer | All 3 links found | ✅ PASS |
 | TC-44 | No JS errors on load | Script executes without throwing | 0 errors in jsdom run | ✅ PASS |
 
