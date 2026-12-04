@@ -277,7 +277,7 @@ This document records every prompt issued by the user during the development of 
 | Git | Version control |
 | GitHub (SAISUJAY-PROG) | Remote repository |
 | Vercel | Static site deployment |
-| Netlify | Live production site (vriddhifilms.netlify.app) |
+| Netlify | Live site (vriddhifilms.netlify.app) |
 
 ---
 
