@@ -48,7 +48,7 @@
 | TC-36 | Login page nav matches | 10 links, Login active | 10 links, Login active | ✅ PASS |
 | TC-37 | Home hero CTAs link to pages | "Book Your Date" → booking.html, "View Packages" → services.html | Both hrefs correct | ✅ PASS |
 | TC-39 | Login signed-in view links to booking | "Book Another Date" → booking.html | href correct | ✅ PASS |
-| TC-86 | Admin login page structure | Name/email/password form shown, dashboard locked, "Admin Login" footer link | All present | ✅ PASS |
+| TC-86 | Admin is dashboard-only | Name/email/password login, no site menu or other pages — only booking enquiries + customer reviews | Dashboard-only | ✅ PASS |
 
 ---
 

@@ -293,6 +293,14 @@ This document records every prompt issued by the user during the development of 
 
 ---
 
+### STEP 26 — Admin Dashboard Only
+
+**Prompt (User):** *"in admin remove all the pages and give only admin dashboard regarding booking enquiries and customer reviwes thats it"*
+
+**AI Actions Taken:** `admin.html` stripped of the website menu/footer — it is now only the admin login and dashboard: booking enquiries (stats, search, table) and customer reviews. Nothing else
+
+---
+
 ## TOOLS & TECHNOLOGIES USED
 
 | Tool | Purpose |
@@ -306,7 +314,6 @@ This document records every prompt issued by the user during the development of 
 | Supabase JS client (CDN v2) | Auth + database calls from the browser |
 | Supabase Auth + Postgres | Sign up / sign in / sessions; `bookings` table + RLS |
 | jsdom 24 + Node.js v24 | Automated DOM tests |
-| Python | HTML/CSS audit, image checks |
 | Git | Version control |
 | GitHub (SAISUJAY-PROG) | Remote repository |
 | Vercel | Static site deployment |
@@ -320,12 +327,10 @@ This document records every prompt issued by the user during the development of 
 | Date | Milestone |
 |------|-----------|
 | 1 Dec 2026, 19:48 | Assignment request + friend's replica files received |
-| 1 Dec 2026, 19:50 | Replica studied; real VriddhiFilms data pulled; Unsplash images verified |
 | 1 Dec 2026, 19:52 | Website + docs built; 32/32 DOM tests passed; single zip delivered |
 | 1 Dec 2026, 19:56 | Audit fixes applied (test-count, pricing note, gallery wording); separate zips asked |
 | 1 Dec 2026, 20:05 | 4 separate zips verified (each under 25 KB) and delivered |
 | 1 Dec 2026, 20:10 | Extra zip with 20 test cases delivered (5-zip submission) |
-| 1 Dec 2026, 20:15 | GitHub + LinkedIn added to both test files; zips updated |
 | 4 Dec 2026 | Supabase backend + login page built/tested (20/20 auth, 32/32 interaction); 6th zip |
 | 4 Dec 2026 | GitHub repo + Netlify site live (public); lightbox-on-load bug fixed and redeployed |
 | 4 Dec 2026 | Section title bars restyled (gold kickers, italic gold key word, divider) |

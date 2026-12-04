@@ -3,27 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin Login — VriddhiFilms Studio, Shivamogga</title>
-<meta name="description" content="Studio owner admin login and bookings dashboard for VriddhiFilms Studio.">
+<title>Admin Dashboard — VriddhiFilms Studio</title>
+<meta name="description" content="Studio owner dashboard: booking enquiries and customer reviews.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="nav" id="top">
-  <a class="logo" href="index.html">📷 Vriddhi<span>Films</span></a>
-  <nav class="links" id="navLinks">
-    <a href="index.html">Home</a><a href="services.html">Services</a><a href="albums.html">Albums</a><a href="gallery.html">Gallery</a><a href="estimator.html">Estimator</a><a href="why-us.html">Why Us</a><a href="reviews.html">Reviews</a><a href="bookings.html" id="bookingsLink" hidden>Bookings</a><a href="#contact">Contact</a><a href="login.html" id="authLink">Login</a>
-  </nav>
-  <a class="btn btn-sm" href="booking.html">Book Now</a>
-  <button class="burger" id="burger" aria-label="Menu">☰</button>
+  <span class="logo">📷 Vriddhi<span>Films</span></span>
+  <span class="kick" style="margin:0 0 0 auto">Admin Dashboard</span>
 </header>
 
 <section class="section" id="admin">
   <p class="kick">Studio Owner</p><h2 id="adminHeading">Admin <i>Login</i></h2>
 
   <div class="auth-box" id="adminLogin">
-    <p class="lead">Owner access — sign in with the studio admin account to manage bookings.</p>
+    <p class="lead">Owner access — sign in to see booking enquiries and customer reviews.</p>
     <form id="adminForm" novalidate>
       <label>Full Name (optional)<input id="adminName" type="text" placeholder="Your full name"></label>
       <label>Admin Email *<input id="adminEmail" type="email" required placeholder="owner@example.com"></label>
@@ -31,17 +27,15 @@
       <p class="err" id="adminErr" hidden></p>
       <button class="btn big" id="adminBtn" type="submit">Admin Sign In →</button>
     </form>
-    <p class="muted">Customer? Use the normal <a href="login.html">login page</a> instead.</p>
   </div>
 
   <div class="auth-box" id="adminDenied" hidden>
     <p class="lead">This account is not an admin account, so the dashboard stays locked.</p>
-    <p><button class="btn ghost" id="adminDeniedOut" type="button">Sign Out</button>
-    <a class="btn" href="login.html">Go to My Account →</a></p>
+    <p><button class="btn ghost" id="adminDeniedOut" type="button">Sign Out</button></p>
   </div>
 
   <div id="adminDash" hidden>
-    <p class="lead">Welcome, <b id="adminWho"></b> — every booking made on this website, newest first.</p>
+    <p class="lead">Welcome, <b id="adminWho"></b> — booking enquiries and customer reviews, newest first.</p>
     <div class="stats">
       <div><b id="statTotal">–</b><span>Total Bookings</span></div>
       <div><b id="statUpcoming">–</b><span>Upcoming Events</span></div>
@@ -52,6 +46,8 @@
       <button class="btn ghost" id="adminRefresh" type="button">↻ Refresh</button>
       <button class="btn ghost" id="adminLogout" type="button">Log Out</button>
     </div>
+
+    <p class="kick" style="margin-top:2.6rem">Enquiries</p><h2>Booking <i>Enquiries</i></h2>
     <p class="muted" id="adminCount">Loading bookings…</p>
     <div class="bwrap">
       <table class="ptab btable" id="adminTable">
@@ -67,21 +63,10 @@
   </div>
 </section>
 
-<footer id="contact">
-  <div class="grid g3">
-    <div><a class="logo" href="index.html">📷 Vriddhi<span>Films</span></a><p>Framing Emotions, Crafting Timeless Stories. From Shivamogga to every corner of Karnataka.</p>
-    <p><a href="https://www.instagram.com/vriddhifilms/" target="_blank" rel="noopener">Instagram @vriddhifilms</a></p></div>
-    <div><h4>Studio</h4><p>Kuvempu Road, Mission Compound,<br>Shivamogga, Karnataka 577201</p>
-    <p>☎ +91 97432 74513<br>☎ +91 86180 97043<br>🕘 Mon–Sun: 9 AM – 9 PM</p></div>
-    <div><h4>Project Links</h4><p>Client — Harisha (Founder)<br><a href="https://www.linkedin.com/in/harish-v-b68223452/" target="_blank" rel="noopener">LinkedIn: Harish V</a></p>
-    <p>Developer — Sai Sujay P<br><a href="https://www.linkedin.com/in/saisujay-p/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/SAISUJAY-PROG" target="_blank" rel="noopener">GitHub</a></p>
-    <p><a href="https://vriddhifilms.netlify.app" target="_blank" rel="noopener">Live site: vriddhifilms.netlify.app</a></p>
-    <p><a href="admin.html">Admin Login</a></p></div>
-  </div>
-  <p class="copy">© 2026 VriddhiFilms Studio · Built by Sai Sujay P for Harisha</p>
+<footer>
+  <p class="copy">© 2026 VriddhiFilms Studio · Admin Dashboard</p>
 </footer>
 
-<button class="top" id="topBtn" aria-label="Back to top">↑</button>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <script src="auth.js"></script>
