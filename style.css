@@ -155,7 +155,7 @@ footer{padding:2.2rem 5vw 1.2rem}
 
 .admin-tools{display:flex;gap:.8rem;justify-content:center;align-items:center;flex-wrap:wrap;margin:1.6rem auto 1rem;max-width:1180px}
 .admin-tools input{flex:1;min-width:220px;max-width:420px;padding:.7rem;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--txt);font:inherit}
-.rvbox{margin-top:2.6rem}
+.rvbox{margin-top:2.6rem;scroll-margin-top:90px}
 #userReviews{margin-top:1.4rem}
 .auth-box textarea{width:100%;margin-top:.35rem;padding:.7rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--txt);font:inherit;resize:vertical}
 .starpick{margin:-.4rem 0 1rem}
