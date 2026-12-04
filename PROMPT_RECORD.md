@@ -313,7 +313,7 @@ This document records every prompt issued by the user during the development of 
 | 4 Dec 2026 | "Send booking details on WhatsApp" button to Harisha's +91 97432 74513; 73-case report |
 | 4 Dec 2026 | Owner-only Bookings page — full table on the website for the owner; 77-case report |
 | 4 Dec 2026 | Full Name field no longer shows locked on sign-in (`[hidden]` CSS fix); 78-case report |
-| 4 Dec 2026 | Forgot password (reset email) + Continue with Google button added; 83-case report |
+| 4 Dec 2026 | Forgot password + Continue with Google added; 83-case report |
 
 ---
 
