@@ -249,6 +249,17 @@ This document records every prompt issued by the user during the development of 
 
 ---
 
+### STEP 17 — Full Name Field Locked on Sign-In (Bug Fix)
+
+**Prompt (User):**
+> *"i am not able enter my full name"*
+
+**AI Actions Taken:**
+1. Root cause: the Full Name field is a `<label>` inside `.auth-box`, and `.auth-box label{display:block}` beat the browser's `[hidden]` rule — so on the Sign In tab the field showed but was disabled (same bug class as the Step 12 lightbox). Fixed with a global `[hidden]{display:none!important}` rule at the end of `style.css`, so hidden always hides everywhere. The field now appears only on Create Account, enabled; sign-in stays email + password only
+2. Verified: 44/44 interaction + 29/29 auth tests pass (new TC-78 checks the field's computed style is truly `display:none` on sign-in — the attribute alone had hidden this bug before); audit 130/130 braces. Report grew to 78 cases. Committed and pushed; Netlify redeploys automatically
+
+---
+
 ## TOOLS & TECHNOLOGIES USED
 
 | Tool | Purpose |
@@ -278,18 +289,19 @@ This document records every prompt issued by the user during the development of 
 | 1 Dec 2026, 19:48 | Assignment request + friend's replica files received |
 | 1 Dec 2026, 19:50 | Replica studied; real VriddhiFilms data pulled; Unsplash images verified |
 | 1 Dec 2026, 19:52 | Website + docs built; 32/32 DOM tests passed; single zip delivered |
-| 1 Dec 2026, 19:56 | Audit fixes applied (test-count, pricing note, gallery wording); user asked for separate zips |
+| 1 Dec 2026, 19:56 | Audit fixes applied (test-count, pricing note, gallery wording); separate zips asked |
 | 1 Dec 2026, 20:05 | 4 separate zips verified (each under 25 KB) and delivered |
-| 1 Dec 2026, 20:10 | Extra zip with 20 test cases created and delivered (5-zip submission) |
-| 1 Dec 2026, 20:15 | GitHub + LinkedIn added to both test files; Reports, Test-Cases and Prompt-Record zips updated |
-| 4 Dec 2026 | Supabase backend + login page built and tested (20/20 auth tests, 32/32 interaction tests); 6th zip delivered |
-| 4 Dec 2026 | GitHub repo + Netlify site live (public); lightbox-on-load bug fixed (`.lb[hidden]{display:none}`) and redeployed |
-| 4 Dec 2026 | Section title bars restyled (gold kickers, italic gold key word, divider line) and redeployed |
-| 4 Dec 2026 | Site split into 8 separate pages (Home, Services, Albums, Gallery, Estimator, Why Us, Reviews, Booking) + login; 37/37 interaction + 20/20 auth tests pass, 63-case report |
-| 4 Dec 2026 | Login page fixed (blank submit buttons now show labels), Full Name added to sign-up, real Supabase project configured; 39/39 interaction + 23/23 auth tests pass, 68-case report |
-| 4 Dec 2026 | Sign-up no longer logs you straight in — it returns to the login page (email + password only); 40/40 interaction + 26/26 auth tests pass, 71-case report |
-| 4 Dec 2026 | Booking confirmation gained a "Send booking details on WhatsApp" button to Harisha's +91 97432 74513 (pre-filled message, works for pre-wedding shoots and all bookings); 42/42 interaction + 26/26 auth tests pass, 73-case report |
-| 4 Dec 2026 | Owner-only Bookings page added — the full bookings table now shows on the website itself when the owner account is signed in (RLS policy enforces it; customers still see only their own); 43/43 interaction + 29/29 auth tests pass, 77-case report |
+| 1 Dec 2026, 20:10 | Extra zip with 20 test cases delivered (5-zip submission) |
+| 1 Dec 2026, 20:15 | GitHub + LinkedIn added to both test files; zips updated |
+| 4 Dec 2026 | Supabase backend + login page built/tested (20/20 auth, 32/32 interaction); 6th zip |
+| 4 Dec 2026 | GitHub repo + Netlify site live (public); lightbox-on-load bug fixed and redeployed |
+| 4 Dec 2026 | Section title bars restyled (gold kickers, italic gold key word, divider) |
+| 4 Dec 2026 | Split into 8 pages + login; 37/37 interaction + 20/20 auth tests, 63-case report |
+| 4 Dec 2026 | Login fixed (blank buttons), Full Name on sign-up, real Supabase configured; 68-case report |
+| 4 Dec 2026 | Sign-up returns to login page (email + password only); 71-case report |
+| 4 Dec 2026 | "Send booking details on WhatsApp" button to Harisha's +91 97432 74513; 73-case report |
+| 4 Dec 2026 | Owner-only Bookings page — full table on the website when owner signed in; 77-case report |
+| 4 Dec 2026 | Full Name field no longer shows locked on sign-in (`[hidden]` CSS fix); 78-case report |
 
 ---
 
