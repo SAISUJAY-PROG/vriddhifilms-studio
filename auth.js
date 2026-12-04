@@ -509,7 +509,15 @@
             });
             return;
           }
-          render(session);
+          var typedName = document.getElementById('adminName').value.trim();
+          var profileName = session.user.user_metadata && session.user.user_metadata.full_name;
+          if (typedName && typedName !== profileName) {
+            updateName(typedName).then(function () {
+              getSession().then(render);
+            });
+          } else {
+            render(session);
+          }
         });
       });
     });
