@@ -84,7 +84,7 @@
         rcount.textContent = rows.length + (rows.length === 1 ? ' review' : ' reviews') + ' posted by visitors';
         grid.innerHTML = rows.length ? rows.map(function (r) {
           var n = Math.max(1, Math.min(5, parseInt(r.rating, 10) || 5));
-          return '<article class="card rv"><div class="pad"><p class="stars">' +
+          return '<article class="card rv in"><div class="pad"><p class="stars">' +
             '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n) + '</p><p>“' + esc(r.review) +
             '”</p><p class="who">— ' + esc(r.name) + (r.meta ? ' · ' + esc(r.meta) : '') + '</p></div></article>';
         }).join('') : '<p class="muted">No reviews posted yet.</p>';
@@ -193,7 +193,7 @@
       if (!rows.length) { grid.hidden = true; grid.innerHTML = ''; return; }
       grid.hidden = false;
       grid.innerHTML = rows.map(function (r) {
-        return '<article class="card rv"><div class="pad"><p class="stars">' + stars(r.rating) + '</p><p>“' +
+        return '<article class="card rv in"><div class="pad"><p class="stars">' + stars(r.rating) + '</p><p>“' +
           esc(r.review) + '”</p><p class="who">— ' + esc(r.name) +
           (r.meta ? ' · ' + esc(r.meta) : '') + '</p></div></article>';
       }).join('');
