@@ -1,0 +1,58 @@
+# Supabase Backend — Setup Guide
+## VriddhiFilms Studio — login page + bookings database
+
+The website now has a real backend: **Supabase Auth** (email + password login) and a **Postgres `bookings` table** that stores every booking against the logged-in user. The login page is `login.html`; booking a date requires an account.
+
+---
+
+## 1. Create a free Supabase project (5 minutes)
+
+1. Go to https://supabase.com/dashboard and sign in (Google or GitHub is fine).
+2. **New project** → name it `vriddhifilms` → set a database password (save it somewhere) → pick the closest region → **Create new project**. Wait ~1 minute for it to start.
+3. In the project, open **SQL Editor** → **New query** → paste the whole of `supabase-schema.sql` → **Run**. You should see "Success. No rows returned" — the `bookings` table is now live.
+
+## 2. Connect the website to your project
+
+1. In Supabase, open **Settings → API**.
+2. Copy **Project URL** and the **anon public** key.
+3. Open `supabase-config.js` and replace the two placeholders:
+   - `SUPABASE_URL` → your Project URL (looks like `https://abcd1234.supabase.co`)
+   - `SUPABASE_ANON_KEY` → your anon key (a long `eyJ…` string)
+4. Save. That is the only file you need to edit — `auth.js` and `login.html` read it automatically.
+
+> The anon key is safe to ship in a website — it is public by design and Row Level Security still applies. **Never** paste the `service_role` key into the website; it bypasses all security rules.
+
+## 3. Email confirmation (important for the demo)
+
+By default Supabase sends a confirmation email on sign-up, and login is blocked until the user clicks it. For a class demo, turn it off:
+
+**Authentication → Providers → Email → Confirm email → OFF**, then save.
+
+With it off, a new account can sign in immediately. With it on, the login page tells the user to check their inbox first.
+
+## 4. Try it
+
+1. Open `login.html` (or deploy and open `/login.html`).
+2. **Create Account** with your email + a password (6+ characters) → you are signed in.
+3. **Book Your Date** on the home page — the booking is saved to Supabase.
+4. Back on the login page, **My Bookings** lists your booking.
+5. In Supabase, **Table Editor → bookings** shows the same row. Sign out and sign in again — your bookings are still there.
+
+## 5. Deploy
+
+Deploy exactly like the rest of the site (see `README.md`): push to GitHub and import on Vercel, or drag the folder onto Netlify Drop. `vercel.json` already serves every file, including `login.html`, `auth.js` and `supabase-config.js`. No server code and no build step.
+
+## How it works
+
+| Piece | File | What it does |
+|-------|------|--------------|
+| Config | `supabase-config.js` | Project URL + anon key (the only file you edit) |
+| Auth logic | `auth.js` | Sign up / sign in / sign out, session check, save + list bookings |
+| Login page | `login.html` | Sign-in / create-account form, My Bookings list, log out |
+| Database | `supabase-schema.sql` | `bookings` table + Row Level Security policies |
+| Site wiring | `index.html`, `script.js` | Login link in the nav; booking requires login and saves to Supabase |
+| Styling | `style.css` | Login box, tabs, bookings list |
+
+**Auth flow:** sign up → Supabase creates the user in `auth.users` → sign in returns a session (stored in the browser) → booking inserts a row with `user_id` = that user → Row Level Security means a user can only insert and read their own rows, even though the anon key is public.
+
+**If something breaks:** the login page and the booking form show the actual error in plain words (wrong password, email not confirmed, bookings table missing, Supabase not configured). The common causes are: placeholders still in `supabase-config.js`, `supabase-schema.sql` not run yet, or email confirmation still switched on.

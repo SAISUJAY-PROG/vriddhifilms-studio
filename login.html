@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login — VriddhiFilms Studio, Shivamogga</title>
+<meta name="description" content="Log in or create an account to book VriddhiFilms Studio and see your bookings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav" id="top">
+  <a class="logo" href="index.html">📷 Vriddhi<span>Films</span></a>
+  <nav class="links" id="navLinks">
+    <a href="index.html#home">Home</a><a href="index.html#services">Services</a>
+    <a href="index.html#albums">Albums</a><a href="index.html#gallery">Gallery</a>
+    <a href="index.html#booking">Book Now</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+</header>
+
+<section class="section">
+  <div class="auth-box">
+    <h2>Your Account</h2>
+    <p class="lead">Log in to book a date and see your bookings. New here? Create an account — it takes a minute.</p>
+    <p class="err" id="cfgWarn" hidden>Supabase is not configured yet — add your Project URL and anon key in <code>supabase-config.js</code> (see <code>SUPABASE_SETUP.md</code>).</p>
+
+    <div id="signedOut">
+      <div class="tabs">
+        <button type="button" class="tab on" data-mode="signin">Sign In</button>
+        <button type="button" class="tab" data-mode="signup">Create Account</button>
+      </div>
+      <form id="authForm" novalidate>
+        <label>Email *<input id="authEmail" type="email" required placeholder="you@example.com"></label>
+        <label>Password *<input id="authPass" type="password" required minlength="6" placeholder="At least 6 characters"></label>
+        <p class="err" id="authErr" hidden></p>
+        <p class="okmsg" id="authOk" hidden></p>
+        <button class="btn big" id="authSubmit" type="submit">Sign In →</button>
+      </form>
+      <p class="muted">Your password is stored securely by Supabase Auth — the studio never sees it.</p>
+    </div>
+
+    <div id="signedIn" hidden>
+      <p>Welcome back, <b id="whoEmail"></b> 🎉</p>
+      <h3>My Bookings</h3>
+      <ul class="book-list" id="myBookings"><li class="muted">Loading…</li></ul>
+      <p><a class="btn" href="index.html#booking">Book Another Date →</a>
+      <button class="btn ghost" id="logoutBtn" type="button">Log Out</button></p>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="grid g3">
+    <div><a class="logo" href="index.html">📷 Vriddhi<span>Films</span></a><p>Framing Emotions, Crafting Timeless Stories. From Shivamogga to every corner of Karnataka.</p>
+    <p><a href="https://www.instagram.com/vriddhifilms/" target="_blank" rel="noopener">Instagram @vriddhifilms</a></p></div>
+    <div><h4>Studio</h4><p>Kuvempu Road, Mission Compound,<br>Shivamogga, Karnataka 577201</p>
+    <p>☎ +91 97432 74513<br>☎ +91 86180 97043<br>🕘 Mon–Sun: 9 AM – 9 PM</p></div>
+    <div><h4>Project Links</h4><p>Client — Harisha (Founder)<br><a href="https://www.linkedin.com/in/harish-v-b68223452/" target="_blank" rel="noopener">LinkedIn: Harish V</a></p>
+    <p>Developer — Sai Sujay P<br><a href="https://www.linkedin.com/in/saisujay-p/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/SAISUJAY-PROG" target="_blank" rel="noopener">GitHub</a></p>
+    <p><a href="https://vriddhifilms.netlify.app" target="_blank" rel="noopener">Live site: vriddhifilms.netlify.app</a></p></div>
+  </div>
+  <p class="copy">© 2026 VriddhiFilms Studio · Built by Sai Sujay P for Harisha</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>
