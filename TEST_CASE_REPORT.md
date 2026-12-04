@@ -8,8 +8,8 @@
 **Test Date:** 4 December 2026
 **Tester:** Sai Sujay P (developer) + automated DOM test suite
 **Test Type:** Functional, UI, Responsive (CSS inspection), Integration, Static
-**Total Test Cases:** 68
-**Passed:** 68 | **Failed:** 0
+**Total Test Cases:** 71
+**Passed:** 71 | **Failed:** 0
 
 ---
 
@@ -24,7 +24,7 @@
 
 | Parameter | Value |
 |-----------|-------|
-| DOM test runner | jsdom 24 on Node.js v24 (39 interaction assertions + 23 auth assertions against a mocked Supabase client) |
+| DOM test runner | jsdom 24 on Node.js v24 (40 interaction assertions + 26 auth assertions against a mocked Supabase client) |
 | Static checks | Python HTML parser, CSS brace/class audit, JS `node --check` |
 | Link checks | HTTP HEAD on all 13 Unsplash image URLs (all 200) |
 | Browsers (code target) | Chrome 130+, Firefox 132+, Safari 17+, Edge 130+ |
@@ -140,7 +140,7 @@
 | TC-48 | Booking while logged out saves pending details | Filled details saved to sessionStorage | Pending saved (name + event) | ✅ PASS |
 | TC-49 | Logged-out booking shows no confirmation | Confirmation stays hidden, form stays | No confirmation shown | ✅ PASS |
 | TC-50 | Sign-in with unknown user errors | Error returned, no session | Error returned | ✅ PASS |
-| TC-51 | Sign-up creates an account | New email + password + name signs the user in | Account created, session set | ✅ PASS |
+| TC-51 | Sign-up creates an account (API) | New email + password + name creates the user (Supabase returns a session; the form signs it straight out again — see TC-69) | Account created, session returned | ✅ PASS |
 | TC-52 | Logged-in booking shows confirmation | Confirmation card appears | Confirmation shown | ✅ PASS |
 | TC-53 | Confirmation says "Saved to your account" | Saved-to-account text present | Text present | ✅ PASS |
 | TC-54 | Booking row inserted in mock Supabase | Row with event + VF- ref in bookings table | Row inserted | ✅ PASS |
@@ -158,6 +158,9 @@
 | TC-66 | Name field hidden in sign-in mode | Name input hidden and disabled on Sign In tab | Hidden + disabled | ✅ PASS |
 | TC-67 | Name field shown in create-account mode | Name input visible and enabled on Create Account tab | Visible + enabled | ✅ PASS |
 | TC-68 | Sign-up stores the full name | Name saved in user profile (user_metadata) | full_name = "Test User" | ✅ PASS |
+| TC-69 | Sign-up returns to the sign-in form | After creating an account the user is NOT logged straight in — the sign-in form is shown | Sign-in form shown, nav back to "Login" | ✅ PASS |
+| TC-70 | Sign-up shows "please sign in" | Success message tells the user to sign in with email + password | "Account created! Please sign in…" shown | ✅ PASS |
+| TC-71 | Sign-in after sign-up works | Sign-in form asks only email + password (no name) and signs the new account in | Signed in, welcome shows the name | ✅ PASS |
 
 ---
 
@@ -172,8 +175,8 @@
 | Booking Form | 9 | 9 | 0 |
 | Gallery Lightbox | 2 | 2 | 0 |
 | Static Checks | 7 | 7 | 0 |
-| Supabase Auth & Backend | 23 | 23 | 0 |
-| **TOTAL** | **68** | **68** | **0** |
+| Supabase Auth & Backend | 26 | 26 | 0 |
+| **TOTAL** | **71** | **71** | **0** |
 
 ### Overall Result: ✅ ALL TESTS PASSED
 

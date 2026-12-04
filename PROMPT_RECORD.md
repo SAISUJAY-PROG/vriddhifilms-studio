@@ -209,8 +209,20 @@ This document records every prompt issued by the user during the development of 
 1. **Blank submit buttons (found on the live site):** the Sign In and Confirm Booking buttons rendered as empty gold bars — `.big` (album-price style: gold text, Playfair) was overriding `.btn`'s dark text, so the label was gold-on-gold and invisible. Fixed by adding `color:#1a1206;font-family:Inter,sans-serif` to `.btn.big` in `style.css` — both submit buttons now show their labels
 2. **Full name on sign-up:** `login.html` gained a "Full Name *" field shown only on the Create Account tab (hidden + disabled in Sign In mode, required in sign-up mode). `auth.js` passes it as `user_metadata.full_name` in `signUp()`; the welcome line and the nav link show the name (first name in the nav) instead of the email
 3. **Dead link fixed:** the signed-in view's "Book Another Date" pointed at `index.html#booking`, which no longer exists after the 8-page split — now points at `booking.html`
-4. **Real Supabase project — configured 4 Dec 2026:** live project "vriddhifilms-studio" (Mumbai, ap-south-1, ref mjowokclnueymdgfucae, free plan), created in the dashboard; `supabase-config.js` now holds the real Project URL + anon key. The `bookings` table + RLS were created from `supabase-schema.sql`, and email confirmation was switched OFF so sign-up works immediately. **Catch found while wiring it in:** tables created by raw SQL get no role grants, so even signed-in users got "permission denied for table bookings" on insert/select — fixed with `grant select, insert on table public.bookings to authenticated;` (RLS still blocks anonymous access). Verified end-to-end against the live project: sign-up stores the full name, booking inserts and lists under My Bookings
+4. **Real Supabase project — configured 4 Dec 2026:** live project "vriddhifilms-studio" (Mumbai, ap-south-1, ref mjowokclnueymdgfucae, free plan), created in the dashboard; `supabase-config.js` now holds the real Project URL + anon key. The `bookings` table + RLS were created from `supabase-schema.sql`, and email confirmation was switched OFF so sign-up works immediately. **Catch found while wiring it in:** tables created by raw SQL get no role grants, so even signed-in users got "permission denied for table bookings" on insert/select — fixed with `grant select, insert on table public.bookings to authenticated;` (RLS still blocks anonymous access). Live API check confirmed sign-up works and stores the full name; the booking insert is verified end-to-end by the browser once the GRANT is applied
 5. Verified: 39/39 interaction + 23/23 auth tests pass (new cases: name hidden/shown per tab, name stored in user_metadata, submit-button text colour, booking link); static audit 126/126 braces, 53/53 classes, 36/36 ids. Test report grew to 68 cases. Committed and pushed to GitHub; Netlify redeploys automatically
+
+---
+
+### STEP 14 — Sign-Up Returns to the Login Page (No Auto-Login)
+
+**Prompt (User):**
+> *"after creating account it should come back to login page not directly login to account and in login only email and password is enough"*
+
+**AI Actions Taken:**
+1. Changed the sign-up flow in `auth.js`: creating an account no longer logs the user straight in. After a successful sign-up the auto-created session is signed out, the form switches back to the Sign In tab, and a message says "Account created! Please sign in with your email and password." The email stays filled in; the password is cleared. The tab-switch logic was refactored into a shared `setMode()` function so the form can switch tabs programmatically
+2. Sign-in is unchanged and asks only for email + password — the Full Name field stays hidden and disabled on the Sign In tab (it appears only on Create Account). After signing in, the user lands on the signed-in view (or back on the booking page if they came from there with a pending booking)
+3. The automated tests were rebuilt from scratch in a durable folder (`tests/`, next to the project — the old `/tmp` copies were wiped when the VM was replaced) with jsdom 24 installed there. New auth cases TC-69/70/71 cover the new flow: sign-up returns to the sign-in form without logging in, the "please sign in" message shows, and signing in afterwards works with email + password only. Verified: 40/40 interaction + 26/26 auth tests pass; static audit 126/126 braces, 53/53 classes, 36/36 ids. Test report grew to 71 cases. Committed and pushed to GitHub; Netlify redeploys automatically
 
 ---
 
@@ -252,6 +264,7 @@ This document records every prompt issued by the user during the development of 
 | 4 Dec 2026 | Section title bars restyled (gold kickers, italic gold key word, divider line) and redeployed |
 | 4 Dec 2026 | Site split into 8 separate pages (Home, Services, Albums, Gallery, Estimator, Why Us, Reviews, Booking) + login; 37/37 interaction + 20/20 auth tests pass, 63-case report |
 | 4 Dec 2026 | Login page fixed (blank submit buttons now show labels), Full Name added to sign-up, real Supabase project configured; 39/39 interaction + 23/23 auth tests pass, 68-case report |
+| 4 Dec 2026 | Sign-up no longer logs you straight in — it returns to the login page (email + password only); 40/40 interaction + 26/26 auth tests pass, 71-case report |
 
 ---
 

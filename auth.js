@@ -149,17 +149,18 @@
     function showOk(m) { ok.textContent = m; ok.hidden = false; err.hidden = true; }
 
     var tabs = document.querySelectorAll('[data-mode]');
+    function setMode(m) {
+      mode = m;
+      tabs.forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-mode') === m); });
+      document.getElementById('authSubmit').textContent =
+        m === 'signup' ? 'Create Account →' : 'Sign In →';
+      /* name is asked only when creating an account */
+      if (nameWrap) nameWrap.hidden = m !== 'signup';
+      if (nameInput) { nameInput.disabled = m !== 'signup'; nameInput.required = m === 'signup'; }
+      err.hidden = true; ok.hidden = true;
+    }
     tabs.forEach(function (t) {
-      t.addEventListener('click', function () {
-        mode = t.getAttribute('data-mode');
-        tabs.forEach(function (x) { x.classList.toggle('on', x === t); });
-        document.getElementById('authSubmit').textContent =
-          mode === 'signup' ? 'Create Account →' : 'Sign In →';
-        /* name is asked only when creating an account */
-        if (nameWrap) nameWrap.hidden = mode !== 'signup';
-        if (nameInput) { nameInput.disabled = mode !== 'signup'; nameInput.required = mode === 'signup'; }
-        err.hidden = true; ok.hidden = true;
-      });
+      t.addEventListener('click', function () { setMode(t.getAttribute('data-mode')); });
     });
 
     form.addEventListener('submit', function (e) {
@@ -172,6 +173,17 @@
         if (r.error) { showErr(r.error); return; }
         if (r.needsConfirm) {
           showOk('Account created! Please check ' + em + ' for the confirmation email, then sign in.');
+          return;
+        }
+        if (mode === 'signup') {
+          /* creating an account does NOT log you straight in — come back to
+             the sign-in form and log in with just email + password */
+          signOut().then(function () {
+            setMode('signin');
+            pass.value = '';
+            showOk('Account created! Please sign in with your email and password.');
+            getSession().then(renderAuthState);
+          });
           return;
         }
         afterLogin();
