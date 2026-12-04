@@ -53,6 +53,8 @@ Until step 3 is done, the Google button shows "Google sign-in is not switched on
 3. **Book Your Date** on the home page — the booking is saved to Supabase.
 4. Back on the login page, **My Bookings** lists your booking.
 5. In Supabase, **Table Editor → bookings** shows the same row. Sign out and sign in again — your bookings are still there.
+6. **Admin:** open `admin.html` (or "Admin Login" in any footer) and sign in with the owner email listed in `ADMIN_EMAILS` in `supabase-config.js` — the dashboard shows booking stats, search and every booking (needs the "Owner can view all bookings" policy from `supabase-schema.sql`).
+7. **Reviews:** the reviews page form posts to the `reviews` table (created by `supabase-schema.sql`, public read/post). Until that table exists, reviews are kept in the visitor's browser instead.
 
 ## 6. Deploy
 
@@ -63,9 +65,10 @@ Deploy exactly like the rest of the site (see `README.md`): push to GitHub and i
 | Piece | File | What it does |
 |-------|------|--------------|
 | Config | `supabase-config.js` | Project URL + anon key (the only file you edit) |
-| Auth logic | `auth.js` | Sign up / sign in / sign out, session check, save + list bookings |
+| Auth logic | `auth.js` | Sign up / sign in / sign out, session check, save + list bookings, reviews |
+| Owner tools | `owner.js` + `admin.html` | Admin login, dashboard stats/search/table, Add Review form |
 | Login page | `login.html` | Sign-in / create-account form, My Bookings list, log out |
-| Database | `supabase-schema.sql` | `bookings` table + Row Level Security policies |
+| Database | `supabase-schema.sql` | `bookings` + `reviews` tables + Row Level Security policies |
 | Site wiring | `index.html`, `script.js` | Login link in the nav; booking requires login and saves to Supabase |
 | Styling | `style.css` | Login box, tabs, bookings list |
 

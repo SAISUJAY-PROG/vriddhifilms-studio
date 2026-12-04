@@ -38,8 +38,10 @@ The client asked for a clean, fast, single-page website that works as a digital 
 | FR-10 | Booking confirmation screen with reference number (VF-XXXXXX) | Must | ✅ Done |
 | FR-11 | "Select Plan" buttons pre-fill the booking form's event field | Should | ✅ Done |
 | FR-12 | Footer with studio address, phones, hours, Instagram, project links | Must | ✅ Done |
-| FR-13 | Mobile hamburger menu at ≤768px | Must | ✅ Done |
+| FR-13 | Mobile hamburger menu at ≤1024px (tablet + phone) | Must | ✅ Done |
 | FR-14 | Back-to-top button after scrolling | Could | ✅ Done |
+| FR-15 | Admin login (name + email + password) with owner dashboard — booking stats, search, full table | Must | ✅ Done |
+| FR-16 | Add Your Review form — name, event/place, star rating, review text | Should | ✅ Done |
 
 ---
 

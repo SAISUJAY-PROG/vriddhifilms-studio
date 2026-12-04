@@ -8,8 +8,8 @@
 **Test Date:** 4 December 2026
 **Tester:** Sai Sujay P (developer) + automated DOM test suite
 **Test Type:** Functional, UI, Responsive (CSS inspection), Integration, Static
-**Total Test Cases:** 85
-**Passed:** 85 | **Failed:** 0
+**Total Test Cases:** 94
+**Passed:** 94 | **Failed:** 0
 
 ---
 
@@ -24,7 +24,7 @@
 
 | Parameter | Value |
 |-----------|-------|
-| DOM test runner | jsdom 24 on Node.js v24 (46 interaction assertions + 34 auth assertions against a mocked Supabase client) |
+| DOM test runner | jsdom 24 on Node.js v24 (49 interaction assertions + 40 auth assertions against a mocked Supabase client) |
 | Static checks | Python HTML parser, CSS brace/class audit, JS `node --check` |
 | Link checks | HTTP HEAD on all 13 Unsplash image URLs (all 200) |
 | Browsers (code target) | Chrome 130+, Firefox 132+, Safari 17+, Edge 130+ |
@@ -39,7 +39,7 @@
 
 | TC-ID | Test Case | Expected Result | Actual Result | Status |
 |-------|-----------|-----------------|---------------|--------|
-| TC-01 | Navbar renders on every page | `.nav` present on all 8 pages + login | Present on all 9 pages | ✅ PASS |
+| TC-01 | Navbar renders on every page | `.nav` present on all 11 pages | Present on all 11 pages | ✅ PASS |
 | TC-02 | Each page has its own section | Home, Services, Albums, Gallery, Estimator, Why Us, Reviews, Booking | Each page has its section id | ✅ PASS |
 | TC-03 | 10 nav links on every page | Home, Services, Albums, Gallery, Estimator, Why Us, Reviews, Bookings (owner-only, hidden until the owner signs in), Contact, Login | 10 links on every page | ✅ PASS |
 | TC-04 | Active link matches the page | Current page highlighted (Book Now button on booking page) | Active link correct on all 8 pages | ✅ PASS |
@@ -48,6 +48,7 @@
 | TC-36 | Login page nav matches | 10 links, Login active | 10 links, Login active | ✅ PASS |
 | TC-37 | Home hero CTAs link to pages | "Book Your Date" → booking.html, "View Packages" → services.html | Both hrefs correct | ✅ PASS |
 | TC-39 | Login signed-in view links to booking | "Book Another Date" → booking.html | href correct | ✅ PASS |
+| TC-86 | Admin login page structure | Name/email/password form shown, dashboard locked, "Admin Login" footer link | All present | ✅ PASS |
 
 ---
 
@@ -60,6 +61,7 @@
 | TC-07 | 4 gallery images render | 4 images with src + alt | 4 found, all with alt | ✅ PASS |
 | TC-08 | 3 review cards render | 3 five-star family reviews | 3 cards found | ✅ PASS |
 | TC-09 | All images have src + alt | Every `<img>` on every page has src and alt | All images pass | ✅ PASS |
+| TC-91 | Add Your Review form | Name, event/place, 5-star picker and review text on reviews page | Form present | ✅ PASS |
 
 ---
 
@@ -124,12 +126,13 @@
 | TC-ID | Test Case | Expected Result | Actual Result | Status |
 |-------|-----------|-----------------|---------------|--------|
 | TC-38 | Submit buttons have visible labels | `.btn.big` sets dark text on the gold button | `color:#1a1206` in `.btn.big` rule | ✅ PASS |
-| TC-40 | Every file under 25 KB | All pages, CSS, JS and docs ≤ 25,000 bytes | Largest file 18,871 bytes | ✅ PASS |
-| TC-41 | HTML parses cleanly | No unclosed tags / stray closers on any page | 0 errors across 9 pages | ✅ PASS |
+| TC-40 | Every file under 25 KB | All pages, CSS, JS and docs ≤ 25,000 bytes | Largest file under 25,000 bytes | ✅ PASS |
+| TC-41 | HTML parses cleanly | No unclosed tags / stray closers on any page | 0 errors across 11 pages | ✅ PASS |
 | TC-42 | JS syntax valid | `node --check` passes for script.js and auth.js | Pass | ✅ PASS |
-| TC-43 | CSS complete | Braces balanced; every HTML class defined; every JS id exists | 136/136 braces, 59/59 classes, 57/57 ids | ✅ PASS |
+| TC-43 | CSS complete | Braces balanced; every HTML class defined; every JS id exists | 157/157 braces, 63/63 classes, 61/61 ids | ✅ PASS |
 | TC-44 | Project links present | Sai LinkedIn + GitHub, client LinkedIn in footer | All 3 links found | ✅ PASS |
 | TC-45 | No JS errors on load | Script executes without throwing on any page | 0 errors in jsdom runs | ✅ PASS |
+| TC-90 | Responsive wrapping | Burger menu from 1024px, 480px small-phone rules, no sideways scroll | Rules present in CSS | ✅ PASS |
 
 ---
 
@@ -175,6 +178,12 @@
 | TC-83 | Recovery link sets new password | Open login with a recovery link, set a new password | New password saved; signing in with it works | ✅ PASS |
 | TC-84 | Navbar never overlaps body text | Navbar has a solid background; section top padding clears the fixed navbar | No show-through, no overlap | ✅ PASS |
 | TC-85 | Name at sign-in updates profile | Type a name on the Sign In form and sign in | Welcome + profile show the typed name | ✅ PASS |
+| TC-87 | Admin sign-in opens dashboard | Owner signs in on admin.html | Dashboard with stats + bookings table | ✅ PASS |
+| TC-88 | Customer rejected at admin login | Non-admin account signs in on admin.html | Signed back out with "not an admin" error | ✅ PASS |
+| TC-89 | Dashboard search filters bookings | Type in the dashboard search box | Table filters by name/phone/event/ref | ✅ PASS |
+| TC-92 | Visitor posts a review | Fill Add Your Review form with 4 stars, submit | Review appears with ★★★★☆ | ✅ PASS |
+| TC-93 | Empty review rejected | Submit review form blank | Error shown, nothing posted | ✅ PASS |
+| TC-94 | Name at admin login updates profile | Type a name on the admin login form | Dashboard welcome + profile show it | ✅ PASS |
 
 ---
 
@@ -182,15 +191,15 @@
 
 | Module | Total TCs | Passed | Failed |
 |--------|-----------|--------|--------|
-| Multi-Page Structure & Navigation | 10 | 10 | 0 |
-| Content | 5 | 5 | 0 |
+| Multi-Page Structure & Navigation | 11 | 11 | 0 |
+| Content | 6 | 6 | 0 |
 | Navigation Behaviour | 6 | 6 | 0 |
 | Price Estimator | 7 | 7 | 0 |
 | Booking Form | 11 | 11 | 0 |
 | Gallery Lightbox | 2 | 2 | 0 |
-| Static Checks | 7 | 7 | 0 |
-| Supabase Auth & Backend | 37 | 37 | 0 |
-| **TOTAL** | **85** | **85** | **0** |
+| Static Checks | 8 | 8 | 0 |
+| Supabase Auth & Backend | 43 | 43 | 0 |
+| **TOTAL** | **94** | **94** | **0** |
 
 ### Overall Result: ✅ ALL TESTS PASSED
 

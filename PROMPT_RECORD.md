@@ -47,30 +47,7 @@ This document records every prompt issued by the user during the development of 
 
 ### STEP 3 — Website Build
 
-**AI Actions Taken:**
-1. Created project directory `vriddhifilms-studio/`
-2. Created `index.html` (16,341 bytes) with:
-   - Fixed navbar with smooth scroll + mobile hamburger
-   - Full-screen hero with Unsplash wedding photo, stats strip (100+ weddings, 15+ districts, 50+ families)
-   - Trust bar (8+ Years · 4K Cinema · Drone · Teaser · Albums)
-   - 4 service cards (Wedding ₹65,000 · Pre-Wedding ₹25,000 · Seemantha ₹15,000 · Gruhapravesha ₹15,000)
-   - 3 album tiers (Silver ₹35,000 · Gold ₹65,000 · Platinum Royal ₹1,10,000)
-   - 4-image gallery with lightbox
-   - Interactive package price estimator (event × package + add-ons + 18% GST)
-   - "Why Choose Us" (4 cards), testimonials (3 real family reviews)
-   - 10-field booking form with validation + confirmation + `VF-` reference
-   - Footer with studio contact, client LinkedIn, developer LinkedIn + GitHub, live-site link
-3. Created `style.css` (8,199 bytes) with:
-   - Warm dark theme (brown-black + gold), Playfair Display + Inter fonts
-   - CSS Grid layouts, hover lift, scroll-reveal, lightbox, back-to-top
-   - Responsive breakpoints at 1024px and 768px
-4. Created `script.js` (5,357 bytes) with:
-   - Navbar scroll effect, hamburger toggle, active-link tracking
-   - Estimator logic (`total = base × multiplier + add-ons, then +18% GST`)
-   - Booking validation (min date = tomorrow, email/phone checks), confirmation + reference
-   - Gallery lightbox (click + `Esc`), scroll-reveal with `IntersectionObserver` + fallback
-   - "Select Plan" buttons pre-fill the booking form
-5. Created `vercel.json` (`"src": "**"` so all static files deploy)
+**AI Actions Taken:** Built the single-page site (split into pages later, Step 12): fixed navbar + hamburger, full-screen hero with stats (100+ weddings, 15+ districts, 50+ families), trust bar, 4 service cards (Wedding ₹65,000 · Pre-Wedding ₹25,000 · Seemantha ₹15,000 · Gruhapravesha ₹15,000), 3 album tiers (Silver ₹35,000 · Gold ₹65,000 · Platinum Royal ₹1,10,000), 4-image gallery with lightbox, price estimator (event × package + add-ons + 18% GST), Why Choose Us, 3 real testimonials, 10-field booking form with `VF-` confirmation reference, footer with studio contact + project links. Warm dark theme (brown-black + gold), Playfair Display + Inter, responsive breakpoints, `vercel.json` for deployment
 
 ---
 
@@ -200,27 +177,17 @@ This document records every prompt issued by the user during the development of 
 
 ### STEP 13 — Login Page Fixed + Full Name on Sign-Up + Real Supabase Project
 
-**Prompt (User):**
-> *"configure the supabase correctly, the login page is not correct only make it something good, ask name also when creating the account"*
+**Prompt (User):** *"configure the supabase correctly, the login page is not correct only make it something good, ask name also when creating the account"*
 
-**AI Actions Taken:**
-1. **Blank submit buttons (found live):** Sign In and Confirm Booking rendered as empty gold bars — `.big` (gold text) overrode `.btn`'s dark text, so labels were gold-on-gold. Fixed with `color:#1a1206;font-family:Inter,sans-serif` on `.btn.big`
-2. **Full name on sign-up:** "Full Name *" field shown only on Create Account (hidden + disabled on Sign In); stored as `user_metadata.full_name`; welcome line + nav show the name instead of the email
-3. **Dead link fixed:** "Book Another Date" pointed at the removed `index.html#booking` — now `booking.html`
-4. **Real Supabase project (4 Dec 2026):** "vriddhifilms-studio" (Mumbai ap-south-1, ref mjowokclnueymdgfucae, free plan); real URL + anon key in `supabase-config.js`; `bookings` table + RLS from `supabase-schema.sql`; email confirmation OFF. **Catch:** raw-SQL tables get no role grants, so signed-in users got "permission denied for table bookings" — fixed with `grant select, insert on table public.bookings to authenticated;`. **Verified live ~11:25 IST:** GRANT clean, no setup warning, booking saves + lists under My Bookings (test data deleted; pre-existing VF-505450 under "Saisujay P" left untouched)
-5. Verified: 39/39 interaction + 23/23 auth tests pass; audit 126/126 braces, 53/53 classes, 36/36 ids. Report grew to 68 cases. Committed and pushed; Netlify redeploys automatically
+**AI Actions Taken:** Fixed blank submit buttons (gold text on gold — `.btn.big` now sets dark text); Full Name field on Create Account, stored as `user_metadata.full_name` and shown in the welcome/nav; dead "Book Another Date" link fixed. Real Supabase project created ("vriddhifilms-studio", Mumbai, free plan), real URL + anon key wired in, `bookings` table + RLS live, email confirmation OFF. **Catch:** raw-SQL tables get no role grants ("permission denied for table bookings") — fixed with a `grant` statement, now in the schema. Verified live: booking saves + lists under My Bookings. 39/39 + 23/23 tests; report 68 cases
 
 ---
 
 ### STEP 14 — Sign-Up Returns to the Login Page (No Auto-Login)
 
-**Prompt (User):**
-> *"after creating account it should come back to login page not directly login to account and in login only email and password is enough"*
+**Prompt (User):** *"after creating account it should come back to login page not directly login to account and in login only email and password is enough"*
 
-**AI Actions Taken:**
-1. Changed the sign-up flow in `auth.js`: creating an account no longer logs the user straight in. After a successful sign-up the auto-created session is signed out, the form switches back to the Sign In tab, and a message says "Account created! Please sign in with your email and password." The email stays filled in; the password is cleared. The tab-switch logic was refactored into a shared `setMode()` function so the form can switch tabs programmatically
-2. Sign-in is unchanged and asks only for email + password — the Full Name field stays hidden and disabled on the Sign In tab (it appears only on Create Account). After signing in, the user lands on the signed-in view (or back on the booking page if they came from there with a pending booking)
-3. The automated tests were rebuilt from scratch in a durable folder (`tests/`, next to the project — the old `/tmp` copies were wiped when the VM was replaced) with jsdom 24 installed there. New auth cases TC-69/70/71 cover the new flow: sign-up returns to the sign-in form without logging in, the "please sign in" message shows, and signing in afterwards works with email + password only. Verified: 40/40 interaction + 26/26 auth tests pass; static audit 126/126 braces, 53/53 classes, 36/36 ids. Test report grew to 71 cases. Committed and pushed to GitHub; Netlify redeploys automatically
+**AI Actions Taken:** Sign-up no longer auto-logs-in: the session is signed out, the form returns to Sign In with "Account created! Please sign in…" (email kept, password cleared); sign-in asks email + password only. Tests rebuilt in a durable `tests/` folder (old copies were wiped with /tmp); TC-69/70/71 cover the flow. 40/40 + 26/26 tests; report 71 cases
 
 ---
 
@@ -286,6 +253,38 @@ This document records every prompt issued by the user during the development of 
 
 ---
 
+### STEP 21 — Admin Login + Dashboard
+
+**Prompt (User):** *"build the admin login also for this"*
+
+**AI Actions Taken:** New `admin.html` — owner-only sign-in (customer accounts are signed straight back out) opening a dashboard with booking stats (total / upcoming / this month), search and the full bookings table; "Admin Login" link in every footer. Verified live on the demo mirror; TC-86–89 added
+
+---
+
+### STEP 22 — Responsive Wrapping + Demo Mirror
+
+**Prompt (User):** *"wrap the website correctly when it is minimized and like that"* / *"ok do it fast, i want to demo"*
+
+**AI Actions Taken:** Burger menu from 1024px so the 10 nav links never crowd a minimized window; grids step 4→2→1; tables scroll instead of squashing; 480px small-phone rules; no sideways scroll (TC-90). Netlify's free deploy credits ran out (20 deploys), so the same site was mirrored to GitHub Pages (saisujay-prog.github.io/vriddhifilms-studio) for the demo — it updates on every push
+
+---
+
+### STEP 23 — Add Your Review
+
+**Prompt (User):** *"give option to add new review in the reviews page"*
+
+**AI Actions Taken:** "Add Your Review" form on reviews.html — name, event/place, tap-the-stars rating, review text. Posts to a Supabase `reviews` table (public read/post, SQL in supabase-schema.sql) so everyone sees it; falls back to browser storage until the table exists. TC-91–93 added
+
+---
+
+### STEP 24 — Name on Admin Login + File-Size Split
+
+**Prompt (User):** *"add name in admin login profile"*
+
+**AI Actions Taken:** Full Name (optional) on the admin login form; a typed name becomes the profile name shown on the dashboard (TC-94). `auth.js` had grown past 25 KB, so admin + review wiring moved to a new `owner.js` — every submitted file is under 25 KB again. Final: 49/49 interaction + 40/40 auth tests pass; report grew to 94 cases; audit 157/157 braces, 63/63 classes, 61/61 ids
+
+---
+
 ## TOOLS & TECHNOLOGIES USED
 
 | Tool | Purpose |
@@ -304,6 +303,7 @@ This document records every prompt issued by the user during the development of 
 | GitHub (SAISUJAY-PROG) | Remote repository |
 | Vercel | Static site deployment |
 | Netlify | Live site (vriddhifilms.netlify.app) |
+| GitHub Pages | Demo mirror (auto-updates on push) |
 
 ---
 
@@ -329,6 +329,8 @@ This document records every prompt issued by the user during the development of 
 | 4 Dec 2026 | Full Name field no longer shows locked on sign-in (`[hidden]` CSS fix); 78-case report |
 | 4 Dec 2026 | Forgot password + Continue with Google added; 83-case report |
 | 4 Dec 2026 | Navbar no longer overlaps body text; name field added to sign-in too; 85-case report |
+| 4 Dec 2026 | Admin login + dashboard; responsive wrapping; GitHub Pages demo mirror (Netlify credits out) |
+| 4 Dec 2026 | Add Your Review form; name on admin login; owner.js split; 94-case report |
 
 ---
 

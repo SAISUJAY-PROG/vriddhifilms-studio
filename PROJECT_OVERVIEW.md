@@ -57,28 +57,28 @@ vriddhifilms-studio/
 │
 ├── client-requirements/
 │   └── CLIENT_REQUIREMENTS.md  ← Functional & non-functional requirements
-├── TEST_CASE_REPORT.md     ← 85 test cases across 8 modules
+├── TEST_CASE_REPORT.md     ← 94 test cases across 8 modules
 ├── TEST_CASES_20.md        ← 20 test cases (short version)
 ├── PROMPT_RECORD.md        ← Step-by-step AI prompt history
 ├── PROJECT_OVERVIEW.md     ← This document
 │
 └── Submission zips (6 separate zips, not one combined zip):
-    ├── VriddhiFilms-Studio-Website.zip ← Website code (9 pages + login.html, auth.js, supabase-config.js, style.css, script.js, vercel.json, README.md)
+    ├── VriddhiFilms-Studio-Website.zip ← Website code (11 pages incl. login.html + admin.html, auth.js, owner.js, supabase-config.js, style.css, script.js, vercel.json, README.md)
     ├── VriddhiFilms-Studio-Client-Requirements.zip ← Extra client-requirement file (client-requirements/CLIENT_REQUIREMENTS.md)
     ├── VriddhiFilms-Studio-Reports.zip ← PROJECT_OVERVIEW.md + TEST_CASE_REPORT.md
     ├── VriddhiFilms-Studio-Prompt-Record.zip ← PROMPT_RECORD.md
     ├── VriddhiFilms-Studio-Test-Cases.zip ← TEST_CASES_20.md (20 test cases)
-    └── VriddhiFilms-Studio-Supabase-Backend.zip ← login.html + auth.js + supabase-config.js + supabase-schema.sql + SUPABASE_SETUP.md
+    └── VriddhiFilms-Studio-Supabase-Backend.zip ← login.html + admin.html + auth.js + owner.js + supabase-config.js + supabase-schema.sql + SUPABASE_SETUP.md
 ```
 
-**Total codebase:** ~70 KB of code (9 pages + `login.html` + `auth.js` + `supabase-config.js` + `style.css` + `script.js` + `vercel.json`) and ~135 KB for the whole submission including docs — zero dependencies, no npm, no build step.
+**Total codebase:** ~85 KB of code (11 pages + `auth.js` + `owner.js` + `supabase-config.js` + `style.css` + `script.js` + `vercel.json`) and ~150 KB for the whole submission including docs — zero dependencies, no npm, no build step.
 **File-size rule:** every file in this submission is under 25 KB. One zip of everything is just over 27 KB, so the submission is delivered as 6 separate zips, each under 25 KB (same as the reference submission's multi-zip format).
 
 ---
 
 ## 3. WEBSITE ARCHITECTURE
 
-The site is 9 separate pages — one per box below — sharing one navbar, one footer, one stylesheet and one script. The navbar links to every page; "Select Plan" / "Get Quote" buttons are real links to `booking.html?plan=…`, which pre-fills the event field. The login page is a 10th page, and the owner's Bookings page (`bookings.html`) shows the full bookings table when the owner account is signed in — its navbar link only appears for the owner. Each page runs only the JavaScript its own elements need (the script guards every feature by element presence).
+The site is 9 separate pages — one per box below — sharing one navbar, one footer, one stylesheet and one script. The navbar links to every page; "Select Plan" / "Get Quote" buttons are real links to `booking.html?plan=…`, which pre-fills the event field. The login page is a 10th page; the owner's Bookings page (`bookings.html`) shows the full bookings table when the owner account is signed in (its navbar link only appears for the owner), and the Admin Login page (`admin.html`, linked in every footer) gives the owner a dashboard with booking stats, search and the same table — customer accounts are turned away. Visitors can also post their own review on the reviews page (star rating; stored in Supabase when the `reviews` table exists, else in the browser). Each page runs only the JavaScript its own elements need (the script guards every feature by element presence).
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -352,6 +352,8 @@ In `script.js`, replace the booking `submit` handler's confirmation block with a
 - [x] Booking details to the owner's WhatsApp — a "Send booking details on WhatsApp" button on the booking confirmation opens a pre-filled message to +91 97432 74513 (works for every booking, including pre-wedding shoots)
 - [ ] Fully automatic WhatsApp confirmation (WhatsApp Business API — needs the studio's Business account, no tap from the customer)
 - [x] Admin bookings page on the website (`bookings.html` — owner-only, shows the full bookings table from Supabase)
+- [x] Admin login + dashboard (`admin.html` — owner-only sign-in with name field, booking stats, search)
+- [x] Add Your Review form on the reviews page (star rating, Supabase `reviews` table + browser fallback)
 - [ ] Client login / gallery delivery portal
 - [ ] Google Maps embed for studio directions
 - [ ] Kannada language toggle
