@@ -63,12 +63,12 @@ vriddhifilms-studio/
 ├── PROJECT_OVERVIEW.md     ← This document
 │
 └── Submission zips (6 separate zips, not one combined zip):
-    ├── VriddhiFilms-Studio-Website.zip ← Website code (11 pages incl. login.html + admin.html, auth.js, owner.js, supabase-config.js, style.css, script.js, vercel.json, README.md)
+    ├── VriddhiFilms-Studio-Website.zip ← Website code (8 pages: home→booking, style.css, script.js, vercel.json)
     ├── VriddhiFilms-Studio-Client-Requirements.zip ← Extra client-requirement file (client-requirements/CLIENT_REQUIREMENTS.md)
     ├── VriddhiFilms-Studio-Reports.zip ← PROJECT_OVERVIEW.md + TEST_CASE_REPORT.md
     ├── VriddhiFilms-Studio-Prompt-Record.zip ← PROMPT_RECORD.md
     ├── VriddhiFilms-Studio-Test-Cases.zip ← TEST_CASES_20.md (20 test cases)
-    └── VriddhiFilms-Studio-Supabase-Backend.zip ← login.html + admin.html + auth.js + owner.js + supabase-config.js + supabase-schema.sql + SUPABASE_SETUP.md
+    └── VriddhiFilms-Studio-Supabase-Backend.zip ← login.html + admin.html + bookings.html + auth.js + owner.js + supabase-config.js + supabase-schema.sql + SUPABASE_SETUP.md + README.md (unzip together with the Website zip — one site)
 ```
 
 **Total codebase:** ~85 KB of code (11 pages + `auth.js` + `owner.js` + `supabase-config.js` + `style.css` + `script.js` + `vercel.json`) and ~150 KB for the whole submission including docs — zero dependencies, no npm, no build step.
