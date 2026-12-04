@@ -8,8 +8,8 @@
 **Test Date:** 4 December 2026
 **Tester:** Sai Sujay P (developer) + automated DOM test suite
 **Test Type:** Functional, UI, Responsive (CSS inspection), Integration, Static
-**Total Test Cases:** 83
-**Passed:** 83 | **Failed:** 0
+**Total Test Cases:** 85
+**Passed:** 85 | **Failed:** 0
 
 ---
 
@@ -24,7 +24,7 @@
 
 | Parameter | Value |
 |-----------|-------|
-| DOM test runner | jsdom 24 on Node.js v24 (45 interaction assertions + 33 auth assertions against a mocked Supabase client) |
+| DOM test runner | jsdom 24 on Node.js v24 (46 interaction assertions + 34 auth assertions against a mocked Supabase client) |
 | Static checks | Python HTML parser, CSS brace/class audit, JS `node --check` |
 | Link checks | HTTP HEAD on all 13 Unsplash image URLs (all 200) |
 | Browsers (code target) | Chrome 130+, Firefox 132+, Safari 17+, Edge 130+ |
@@ -127,7 +127,7 @@
 | TC-40 | Every file under 25 KB | All pages, CSS, JS and docs ≤ 25,000 bytes | Largest file 18,871 bytes | ✅ PASS |
 | TC-41 | HTML parses cleanly | No unclosed tags / stray closers on any page | 0 errors across 9 pages | ✅ PASS |
 | TC-42 | JS syntax valid | `node --check` passes for script.js and auth.js | Pass | ✅ PASS |
-| TC-43 | CSS complete | Braces balanced; every HTML class defined; every JS id exists | 135/135 braces, 59/59 classes, 56/56 ids | ✅ PASS |
+| TC-43 | CSS complete | Braces balanced; every HTML class defined; every JS id exists | 136/136 braces, 59/59 classes, 57/57 ids | ✅ PASS |
 | TC-44 | Project links present | Sai LinkedIn + GitHub, client LinkedIn in footer | All 3 links found | ✅ PASS |
 | TC-45 | No JS errors on load | Script executes without throwing on any page | 0 errors in jsdom runs | ✅ PASS |
 
@@ -162,17 +162,19 @@
 | TC-68 | Sign-up stores the full name | Name saved in user profile (user_metadata) | full_name = "Test User" | ✅ PASS |
 | TC-69 | Sign-up returns to the sign-in form | After creating an account the user is NOT logged straight in — the sign-in form is shown | Sign-in form shown, nav back to "Login" | ✅ PASS |
 | TC-70 | Sign-up shows "please sign in" | Success message tells the user to sign in with email + password | "Account created! Please sign in…" shown | ✅ PASS |
-| TC-71 | Sign-in after sign-up works | Sign-in form asks only email + password (no name) and signs the new account in | Signed in, welcome shows the name | ✅ PASS |
+| TC-71 | Sign-in after sign-up works | Sign-in form (name optional) signs the new account in | Signed in, welcome shows the name | ✅ PASS |
 | TC-74 | Bookings page structure | Owner table + gate message present; Bookings nav link hidden by default | Table and gate present, link hidden | ✅ PASS |
 | TC-75 | Bookings page gates non-owners | Signed in as a regular customer, open bookings.html | "Studio owner only" gate shown, no table | ✅ PASS |
 | TC-76 | Owner sees all bookings | Signed in as the owner account, open bookings.html | Table lists every booking (incl. other customers') with a total count | ✅ PASS |
 | TC-77 | Bookings nav link is owner-only | Nav link hidden for customers, revealed for the signed-in owner | Hidden / revealed correctly | ✅ PASS |
-| TC-78 | Full Name field hidden on sign-in | Computed style of the name field on the Sign In tab is `display:none` (it only appears, enabled, on Create Account) | Truly hidden, not just the attribute | ✅ PASS |
+| TC-78 | Full Name field on sign-in too | Computed style of the name field on the Sign In tab is `display:block` and the input is enabled (optional there, required on Create Account) | Visible and typeable | ✅ PASS |
 | TC-79 | Login has Google + forgot-password UI | "Continue with Google" button, "Forgot password?" link, reset view and new-password view present | All present | ✅ PASS |
 | TC-80 | Forgot link opens reset view | Click "Forgot password?" on Sign In | Reset form replaces sign-in form | ✅ PASS |
 | TC-81 | Reset link requested | Enter email, submit reset form | Supabase reset email requested; "link sent" confirmation shown | ✅ PASS |
 | TC-82 | Google button starts OAuth | Click "Continue with Google" | Supabase Google OAuth started (needs provider enabled in dashboard) | ✅ PASS |
 | TC-83 | Recovery link sets new password | Open login with a recovery link, set a new password | New password saved; signing in with it works | ✅ PASS |
+| TC-84 | Navbar never overlaps body text | Navbar has a solid background; section top padding clears the fixed navbar | No show-through, no overlap | ✅ PASS |
+| TC-85 | Name at sign-in updates profile | Type a name on the Sign In form and sign in | Welcome + profile show the typed name | ✅ PASS |
 
 ---
 
@@ -180,15 +182,15 @@
 
 | Module | Total TCs | Passed | Failed |
 |--------|-----------|--------|--------|
-| Multi-Page Structure & Navigation | 9 | 9 | 0 |
+| Multi-Page Structure & Navigation | 10 | 10 | 0 |
 | Content | 5 | 5 | 0 |
 | Navigation Behaviour | 6 | 6 | 0 |
 | Price Estimator | 7 | 7 | 0 |
 | Booking Form | 11 | 11 | 0 |
 | Gallery Lightbox | 2 | 2 | 0 |
 | Static Checks | 7 | 7 | 0 |
-| Supabase Auth & Backend | 36 | 36 | 0 |
-| **TOTAL** | **83** | **83** | **0** |
+| Supabase Auth & Backend | 37 | 37 | 0 |
+| **TOTAL** | **85** | **85** | **0** |
 
 ### Overall Result: ✅ ALL TESTS PASSED
 

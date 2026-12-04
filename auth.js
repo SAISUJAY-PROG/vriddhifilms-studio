@@ -126,6 +126,14 @@
       .then(function (r) { return r.error ? { error: friendlyError(r.error.message) } : {}; });
   }
 
+  /* save the display name on the account profile */
+  function updateName(name) {
+    var c = getClient();
+    if (!c) return Promise.resolve({ error: 'Supabase is not configured yet.' });
+    return c.auth.updateUser({ data: { full_name: name } })
+      .then(function (r) { return r.error ? { error: friendlyError(r.error.message) } : {}; });
+  }
+
   /* Continue with Google — needs the Google provider switched on in the
      Supabase dashboard (with Google Cloud OAuth credentials); until then
      Supabase returns an error and the page explains it */
@@ -210,9 +218,12 @@
       tabs.forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-mode') === m); });
       document.getElementById('authSubmit').textContent =
         m === 'signup' ? 'Create Account →' : 'Sign In →';
-      /* name is asked only when creating an account */
-      if (nameWrap) nameWrap.hidden = m !== 'signup';
-      if (nameInput) { nameInput.disabled = m !== 'signup'; nameInput.required = m === 'signup'; }
+      /* name is asked on both tabs: required to create an account,
+         optional on sign-in (typing one updates your profile name) */
+      if (nameWrap) nameWrap.hidden = false;
+      if (nameInput) { nameInput.disabled = false; nameInput.required = m === 'signup'; }
+      var nameLabel = document.getElementById('nameLabel');
+      if (nameLabel) nameLabel.textContent = m === 'signup' ? 'Full Name *' : 'Full Name (optional)';
       /* "Forgot password?" belongs to sign-in only */
       var fw = document.getElementById('forgotWrap');
       if (fw) fw.hidden = m !== 'signin';
@@ -242,6 +253,15 @@
             pass.value = '';
             showOk('Account created! Please sign in with your email and password.');
             getSession().then(renderAuthState);
+          });
+          return;
+        }
+        /* sign-in: a name typed here becomes the account's profile name */
+        if (nm) {
+          getSession().then(function (s) {
+            var cur = s && s.user.user_metadata && s.user.user_metadata.full_name;
+            if (cur !== nm) updateName(nm).then(afterLogin);
+            else afterLogin();
           });
           return;
         }
@@ -396,6 +416,7 @@
     isAdmin: isAdmin,
     sendPasswordReset: sendPasswordReset,
     updatePassword: updatePassword,
+    updateName: updateName,
     signInWithGoogle: signInWithGoogle
   };
 

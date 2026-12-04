@@ -150,14 +150,12 @@ This document records every prompt issued by the user during the development of 
 > *"for that client project create supabase backend with login page"*
 
 **AI Actions Taken:**
-1. No Supabase skill, connector or CLI was available, so the backend was built as plain static-site code on the Supabase JS client (CDN v2) — no new tooling needed
-2. Created `supabase-config.js` (Project URL + anon key placeholders — the only file the user edits), `auth.js` (sign up / sign in / sign out, session check, save + list bookings, nav link sync), `login.html` (sign-in / create-account form, My Bookings list, log out), `supabase-schema.sql` (`bookings` table + Row Level Security), `SUPABASE_SETUP.md` (5-minute setup: create free project, run the SQL, paste the keys, switch off email confirmation for the demo)
-3. Wired login into the site: "Login" link added to the nav (8 links now); booking a date requires an account — guests are sent to `login.html` and their filled form is restored afterwards; logged-in bookings are saved to Supabase and the confirmation says "Saved to your account"; without Supabase configured, the site works exactly as before (local confirmation) and the login page shows a setup notice
-4. Fixed two real bugs found while testing: logout / post-login view now updates in place instead of `location.reload()`, and the nav link now refreshes after sign-in/sign-out (plus an `onAuthStateChange` subscription)
-5. Ran 20 automated auth tests in jsdom against a mocked Supabase client (in-memory users + bookings) — **20/20 passed** — and re-ran the 32 interaction tests — **32/32 passed**
-6. Updated the docs: test report grew to 52 cases (new Module 9, Supabase Auth & Backend), overview gained the backend section + stack entries, README gained a Supabase note
-7. Packaged a 6th zip, `VriddhiFilms-Studio-Supabase-Backend.zip` (login page, auth code, config, schema, setup guide), and updated the Website, Reports, Prompt-Record and Test-Cases zips where their contents changed
-8. Still to do (needs Sai): create the free Supabase project and paste the URL + anon key into `supabase-config.js` — or hand over Google sign-in so the project can be created in the browser like Netlify was
+1. Built as plain static-site code on the Supabase JS client (CDN v2) — no new tooling
+2. Created `supabase-config.js` (URL + anon key — the only file edited), `auth.js` (sign up/in/out, session, save + list bookings, nav sync), `login.html` (form, My Bookings, log out), `supabase-schema.sql` (`bookings` + RLS), `SUPABASE_SETUP.md`
+3. Wired in: "Login" nav link; booking requires an account (guests sent to `login.html`, form restored after); bookings save to Supabase; unconfigured, the site falls back to local confirmation with a setup notice
+4. Fixed two bugs found testing: logout/post-login view updates in place (no `location.reload()`); nav link refreshes on auth change
+5. 20/20 auth tests (mocked Supabase) + 32/32 interaction tests passed; report grew to 52 cases; docs updated; 6th zip (Supabase-Backend) packaged
+6. Still to do then (needs Sai): create the free project + paste keys — done later in Step 13
 
 ---
 
@@ -272,6 +270,22 @@ This document records every prompt issued by the user during the development of 
 
 ---
 
+### STEP 19 — Navbar Overlapping Body Text (Fix)
+
+**Prompt (User):** screenshot of the login page heading under the navbar — *"fix that navbar should not come on other words of the body"*
+
+**AI Actions Taken:** the fixed navbar was transparent until scrolled, so text showed through behind the links, and section top padding barely cleared it. Fixed: navbar always has the dark blurred background; section top padding 6rem; `scroll-margin-top` on anchored sections; mobile menu below the bar. Verified TC-84
+
+---
+
+### STEP 20 — Name Field on the Login Page Too
+
+**Prompt (User):** *"in login page add name also"*
+
+**AI Actions Taken:** Full Name now shows on Sign In as well as Create Account — required to create an account, optional on sign-in; a name typed at sign-in becomes the account's profile name (`updateUser`), so the welcome line and nav use it. Verified: 46/46 interaction + 34/34 auth tests pass (TC-78/85); audit 136/136 braces, 59/59 classes, 57/57 ids. Report grew to 85 cases. Committed and pushed; Netlify redeploys automatically
+
+---
+
 ## TOOLS & TECHNOLOGIES USED
 
 | Tool | Purpose |
@@ -314,6 +328,7 @@ This document records every prompt issued by the user during the development of 
 | 4 Dec 2026 | Owner-only Bookings page — full table on the website for the owner; 77-case report |
 | 4 Dec 2026 | Full Name field no longer shows locked on sign-in (`[hidden]` CSS fix); 78-case report |
 | 4 Dec 2026 | Forgot password + Continue with Google added; 83-case report |
+| 4 Dec 2026 | Navbar no longer overlaps body text; name field added to sign-in too; 85-case report |
 
 ---
 

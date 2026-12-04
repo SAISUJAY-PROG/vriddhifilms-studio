@@ -19,8 +19,8 @@ h2{font-size:clamp(1.7rem,4vw,2.4rem);text-align:center}
 .btn.block{width:100%;text-align:center}
 .btn.big{width:100%;padding:.9rem;font-size:1.05rem;color:#1a1206;font-family:Inter,sans-serif}
 /* nav */
-.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:1.2rem;padding:.9rem 4vw;transition:.3s}
-.nav.scrolled{background:rgba(18,13,10,.92);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(0,0,0,.5)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:1.2rem;padding:.9rem 4vw;transition:.3s;background:rgba(18,13,10,.92);backdrop-filter:blur(10px)}
+.nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,.5)}
 .logo{font-family:"Playfair Display",serif;font-size:1.45rem;font-weight:700;color:var(--txt)}
 .logo span{color:var(--gold)}
 .links{display:flex;gap:1.3rem;margin-left:auto}
@@ -44,7 +44,8 @@ h2{font-size:clamp(1.7rem,4vw,2.4rem);text-align:center}
 /* trust bar */
 .trust{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;padding:1rem 4vw;background:var(--gold);color:#1a1206;font-weight:600;font-size:.95rem}
 /* sections */
-.section{padding:4.5rem 5vw}
+.section{padding:6rem 5vw 4.5rem} /* top padding clears the fixed navbar */
+section[id],footer[id]{scroll-margin-top:84px}
 .section.dark{background:var(--bg2)}
 .grid{display:grid;gap:1.4rem}
 .g4{grid-template-columns:repeat(4,1fr)}
@@ -133,7 +134,7 @@ footer p{color:var(--mut);font-size:.95rem;margin-bottom:.6rem}
 /* responsive */
 @media(max-width:1024px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}.est{grid-template-columns:1fr}}
 @media(max-width:768px){
-.links{position:fixed;top:60px;right:0;flex-direction:column;background:rgba(18,13,10,.97);padding:1.2rem 1.6rem;border-radius:0 0 0 14px;display:none;margin:0}
+.links{position:fixed;top:70px;right:0;flex-direction:column;background:rgba(18,13,10,.97);padding:1.2rem 1.6rem;border-radius:0 0 0 14px;display:none;margin:0}
 .links.open{display:flex}.burger{display:block;margin-left:auto}
 .g4,.g3{grid-template-columns:1fr}.frow{grid-template-columns:1fr}
 .hero{padding-top:6rem}.card img{height:190px}
