@@ -123,6 +123,11 @@ footer p{color:var(--mut);font-size:.95rem;margin-bottom:.6rem}
 .tab{flex:1;padding:.65rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--txt);font:inherit;cursor:pointer}
 .tab.on{background:var(--gold);color:#1a1206;border-color:var(--gold);font-weight:700}
 .okmsg{color:#8fd6a0;font-weight:600}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:.6rem;margin-bottom:1rem}
+.gmark{display:inline-flex;align-items:center;justify-content:center;width:1.4rem;height:1.4rem;border-radius:50%;background:#fff;color:#4285f4;font-weight:700}
+.ordiv{display:flex;align-items:center;gap:.8rem;color:var(--mut);font-size:.85rem;margin-bottom:1.2rem}
+.ordiv::before,.ordiv::after{content:"";flex:1;height:1px;background:var(--line)}
+.forgot{text-align:right;margin:-.4rem 0 .8rem;font-size:.9rem}
 .book-list{list-style:none;margin:1rem 0}
 .book-list li{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;margin-bottom:.6rem}
 /* responsive */

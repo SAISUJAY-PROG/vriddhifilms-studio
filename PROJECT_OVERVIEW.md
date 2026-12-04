@@ -57,7 +57,7 @@ vriddhifilms-studio/
 │
 ├── client-requirements/
 │   └── CLIENT_REQUIREMENTS.md  ← Functional & non-functional requirements
-├── TEST_CASE_REPORT.md     ← 78 test cases across 8 modules
+├── TEST_CASE_REPORT.md     ← 83 test cases across 8 modules
 ├── TEST_CASES_20.md        ← 20 test cases (short version)
 ├── PROMPT_RECORD.md        ← Step-by-step AI prompt history
 ├── PROJECT_OVERVIEW.md     ← This document
@@ -131,7 +131,7 @@ The site has a real backend on Supabase — no server code, no build step:
 | Database | `supabase-schema.sql` | `bookings` table + Row Level Security policies |
 | Setup guide | `SUPABASE_SETUP.md` | Create the free project, run the SQL, paste the keys (5 minutes) |
 
-**Auth flow:** sign up (full name + email + password — the name is stored in the user's profile) → the account is created but the user is NOT logged straight in: the form returns to the sign-in page with "Account created! Please sign in" → sign in with just email + password returns a session (stored in the browser) → booking inserts a row with `user_id` = that user → Row Level Security means a user can only insert and read their own rows, even though the anon key is public. Booking a date requires an account: guests are sent to `login.html` and their filled form is restored afterwards. The live project is configured (see `supabase-config.js`) — booking saves to Supabase and the login page shows no setup warning.
+**Auth flow:** sign up (full name + email + password — the name is stored in the user's profile) → the account is created but the user is NOT logged straight in: the form returns to the sign-in page with "Account created! Please sign in" → sign in with just email + password returns a session (stored in the browser) → booking inserts a row with `user_id` = that user → Row Level Security means a user can only insert and read their own rows, even though the anon key is public. Booking a date requires an account: guests are sent to `login.html` and their filled form is restored afterwards. The live project is configured (see `supabase-config.js`) — booking saves to Supabase and the login page shows no setup warning. The login page also has **Forgot password?** (Supabase emails a reset link that returns to the login page to set a new password) and a **Continue with Google** button (Supabase Google OAuth — it needs the Google provider switched on in the Supabase dashboard with Google Cloud credentials, see `SUPABASE_SETUP.md`; until then the button explains it is not switched on yet). Both flows return to `login.html`, which must be in the project's redirect allowlist (Authentication → URL Configuration).
 
 **WhatsApp:** after a booking is confirmed, the confirmation shows a "Send booking details on WhatsApp" button. It opens WhatsApp with the booking details pre-filled (ref, name, phone, event, date, slot, place, guests, notes) addressed to the owner's WhatsApp number **+91 97432 74513** — the customer taps it and sends it from their own WhatsApp, so the details (including pre-wedding shoots) reach Harisha directly. Every booking is also stored in the Supabase `bookings` table. Fully automatic sending (no tap needed) would need the WhatsApp Business API and the studio's Business account — see §13.
 

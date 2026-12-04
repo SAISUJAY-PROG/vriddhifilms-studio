@@ -206,11 +206,11 @@ This document records every prompt issued by the user during the development of 
 > *"configure the supabase correctly, the login page is not correct only make it something good, ask name also when creating the account"*
 
 **AI Actions Taken:**
-1. **Blank submit buttons (found on the live site):** the Sign In and Confirm Booking buttons rendered as empty gold bars — `.big` (album-price style: gold text, Playfair) was overriding `.btn`'s dark text, so the label was gold-on-gold and invisible. Fixed by adding `color:#1a1206;font-family:Inter,sans-serif` to `.btn.big` in `style.css` — both submit buttons now show their labels
-2. **Full name on sign-up:** `login.html` gained a "Full Name *" field shown only on the Create Account tab (hidden + disabled in Sign In mode, required in sign-up mode). `auth.js` passes it as `user_metadata.full_name` in `signUp()`; the welcome line and the nav link show the name (first name in the nav) instead of the email
-3. **Dead link fixed:** the signed-in view's "Book Another Date" pointed at `index.html#booking`, which no longer exists after the 8-page split — now points at `booking.html`
-4. **Real Supabase project — configured 4 Dec 2026:** live project "vriddhifilms-studio" (Mumbai, ap-south-1, ref mjowokclnueymdgfucae, free plan), created in the dashboard; `supabase-config.js` now holds the real Project URL + anon key. The `bookings` table + RLS were created from `supabase-schema.sql`, and email confirmation was switched OFF so sign-up works immediately. **Catch found while wiring it in:** tables created by raw SQL get no role grants, so even signed-in users got "permission denied for table bookings" on insert/select — fixed with `grant select, insert on table public.bookings to authenticated;` (RLS still blocks anonymous access). Live API check confirmed sign-up works and stores the full name. **Verified live 4 Dec 2026 ~11:25 IST:** the GRANT ran cleanly (a booking attempt before it failed with "permission denied", confirming the fix); login page shows no setup warning; sign-up returns to the sign-in form; booking saves and lists under My Bookings (test ref VF-630035, deleted afterwards along with both test users). One pre-existing booking remains in the live table — VF-505450 under "Saisujay P" (not touched; likely Sai's own earlier test).
-5. Verified: 39/39 interaction + 23/23 auth tests pass (new cases: name hidden/shown per tab, name stored in user_metadata, submit-button text colour, booking link); static audit 126/126 braces, 53/53 classes, 36/36 ids. Test report grew to 68 cases. Committed and pushed to GitHub; Netlify redeploys automatically
+1. **Blank submit buttons (found live):** Sign In and Confirm Booking rendered as empty gold bars — `.big` (gold text) overrode `.btn`'s dark text, so labels were gold-on-gold. Fixed with `color:#1a1206;font-family:Inter,sans-serif` on `.btn.big`
+2. **Full name on sign-up:** "Full Name *" field shown only on Create Account (hidden + disabled on Sign In); stored as `user_metadata.full_name`; welcome line + nav show the name instead of the email
+3. **Dead link fixed:** "Book Another Date" pointed at the removed `index.html#booking` — now `booking.html`
+4. **Real Supabase project (4 Dec 2026):** "vriddhifilms-studio" (Mumbai ap-south-1, ref mjowokclnueymdgfucae, free plan); real URL + anon key in `supabase-config.js`; `bookings` table + RLS from `supabase-schema.sql`; email confirmation OFF. **Catch:** raw-SQL tables get no role grants, so signed-in users got "permission denied for table bookings" — fixed with `grant select, insert on table public.bookings to authenticated;`. **Verified live ~11:25 IST:** GRANT clean, no setup warning, booking saves + lists under My Bookings (test data deleted; pre-existing VF-505450 under "Saisujay P" left untouched)
+5. Verified: 39/39 interaction + 23/23 auth tests pass; audit 126/126 braces, 53/53 classes, 36/36 ids. Report grew to 68 cases. Committed and pushed; Netlify redeploys automatically
 
 ---
 
@@ -260,6 +260,18 @@ This document records every prompt issued by the user during the development of 
 
 ---
 
+### STEP 18 — Forgot Password + Continue with Google
+
+**Prompt (User):**
+> *"add forgot password and continue with google"*
+
+**AI Actions Taken:**
+1. **Forgot password:** "Forgot password?" link on Sign In opens a reset form; Supabase emails a reset link (`resetPasswordForEmail`) that returns to `login.html` with a recovery session, where a "Set a new password" form saves it (`updateUser`). Needs `login.html` in the project's redirect allowlist (Authentication → URL Configuration)
+2. **Continue with Google:** button on the login page starts Supabase Google OAuth (`signInWithOAuth`), returning to `login.html`. It needs the Google provider switched on in the Supabase dashboard with Google Cloud OAuth credentials (steps in `SUPABASE_SETUP.md` §4); until then the button shows "Google sign-in is not switched on yet" and email sign-in keeps working
+3. Verified: 45/45 interaction + 33/33 auth tests pass (new TC-79–83: UI present, reset view opens, reset requested, Google OAuth started, recovery sets a new password); audit 135/135 braces, 59/59 classes, 56/56 ids. Report grew to 83 cases. Committed and pushed; Netlify redeploys automatically
+
+---
+
 ## TOOLS & TECHNOLOGIES USED
 
 | Tool | Purpose |
@@ -301,6 +313,7 @@ This document records every prompt issued by the user during the development of 
 | 4 Dec 2026 | "Send booking details on WhatsApp" button to Harisha's +91 97432 74513; 73-case report |
 | 4 Dec 2026 | Owner-only Bookings page — full table on the website for the owner; 77-case report |
 | 4 Dec 2026 | Full Name field no longer shows locked on sign-in (`[hidden]` CSS fix); 78-case report |
+| 4 Dec 2026 | Forgot password (reset email) + Continue with Google button added; 83-case report |
 
 ---
 

@@ -105,6 +105,37 @@
     });
   }
 
+  /* where Supabase sends the user back to (reset + Google sign-in) —
+     this page's own address; it must be in the project's redirect
+     allowlist (Authentication → URL Configuration in the dashboard) */
+  function pageUrl() { return location.origin + location.pathname; }
+
+  /* forgot password: Supabase emails a reset link; the link brings the
+     user back here with a recovery session to set a new password */
+  function sendPasswordReset(email) {
+    var c = getClient();
+    if (!c) return Promise.resolve({ error: 'Supabase is not configured yet.' });
+    return c.auth.resetPasswordForEmail(email, { redirectTo: pageUrl() })
+      .then(function (r) { return r.error ? { error: friendlyError(r.error.message) } : {}; });
+  }
+
+  function updatePassword(newPassword) {
+    var c = getClient();
+    if (!c) return Promise.resolve({ error: 'Supabase is not configured yet.' });
+    return c.auth.updateUser({ password: newPassword })
+      .then(function (r) { return r.error ? { error: friendlyError(r.error.message) } : {}; });
+  }
+
+  /* Continue with Google — needs the Google provider switched on in the
+     Supabase dashboard (with Google Cloud OAuth credentials); until then
+     Supabase returns an error and the page explains it */
+  function signInWithGoogle() {
+    var c = getClient();
+    if (!c) return Promise.resolve({ error: 'Supabase is not configured yet.' });
+    return c.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: pageUrl() } })
+      .then(function (r) { return r.error ? { error: friendlyError(r.error.message) } : {}; });
+  }
+
   function friendlyError(msg) {
     if (/invalid login credentials/i.test(msg)) return 'Wrong email or password. Please try again.';
     if (/email not confirmed/i.test(msg)) return 'Please confirm your email first — check your inbox for the Supabase confirmation link.';
@@ -112,6 +143,8 @@
     if (/password/i.test(msg) && /6 characters/i.test(msg)) return 'Password must be at least 6 characters.';
     if (/relation .* does not exist/i.test(msg)) return 'The bookings table is missing — run supabase-schema.sql in the Supabase SQL Editor.';
     if (/row-level security/i.test(msg)) return 'Supabase blocked the save — check the RLS policies in supabase-schema.sql.';
+    if (/provider is not enabled|unsupported provider/i.test(msg)) return 'Google sign-in is not switched on yet — please use email and password for now.';
+    if (/rate limit|too many/i.test(msg)) return 'Too many attempts — please wait a few minutes and try again.';
     return msg;
   }
 
@@ -180,6 +213,9 @@
       /* name is asked only when creating an account */
       if (nameWrap) nameWrap.hidden = m !== 'signup';
       if (nameInput) { nameInput.disabled = m !== 'signup'; nameInput.required = m === 'signup'; }
+      /* "Forgot password?" belongs to sign-in only */
+      var fw = document.getElementById('forgotWrap');
+      if (fw) fw.hidden = m !== 'signin';
       err.hidden = true; ok.hidden = true;
     }
     tabs.forEach(function (t) {
@@ -217,13 +253,76 @@
       signOut().then(function () { renderAuthState(null); });
     });
 
+    /* Continue with Google */
+    var googleBtn = document.getElementById('googleBtn');
+    if (googleBtn) googleBtn.addEventListener('click', function () {
+      signInWithGoogle().then(function (r) { if (r.error) showErr(r.error); });
+    });
+
+    /* forgot password: swap the sign-in form for the reset form */
+    var resetView = document.getElementById('resetView'),
+        newPassView = document.getElementById('newPassView');
+    function showOnly(view) {
+      signedOut.hidden = view !== signedOut;
+      if (resetView) resetView.hidden = view !== resetView;
+      if (newPassView) newPassView.hidden = view !== newPassView;
+      signedIn.hidden = view !== signedIn;
+    }
+    var forgotLink = document.getElementById('forgotLink');
+    if (forgotLink) forgotLink.addEventListener('click', function (e) {
+      e.preventDefault();
+      var re = document.getElementById('resetEmail');
+      if (re && email.value) re.value = email.value;
+      showOnly(resetView);
+    });
+    var backLink = document.getElementById('backToSignin');
+    if (backLink) backLink.addEventListener('click', function (e) {
+      e.preventDefault(); showOnly(signedOut);
+    });
+    var resetForm = document.getElementById('resetForm');
+    if (resetForm) resetForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!resetForm.checkValidity()) { resetForm.reportValidity(); return; }
+      var em = document.getElementById('resetEmail').value.trim();
+      var rErr = document.getElementById('resetErr'), rOk = document.getElementById('resetOk');
+      sendPasswordReset(em).then(function (r) {
+        if (r.error) { rErr.textContent = r.error; rErr.hidden = false; rOk.hidden = true; return; }
+        rOk.textContent = 'Reset link sent to ' + em + ' — open it from your inbox to set a new password.';
+        rOk.hidden = false; rErr.hidden = true;
+      });
+    });
+
+    /* returning from the reset email: a recovery session is in the URL */
+    var isRecovery = /type=recovery/.test(location.hash || '');
+    var authClient = getClient();
+    if (authClient && authClient.auth.onAuthStateChange) {
+      authClient.auth.onAuthStateChange(function (event) {
+        if (event === 'PASSWORD_RECOVERY') { isRecovery = true; showOnly(newPassView); }
+      });
+    }
+    var newPassForm = document.getElementById('newPassForm');
+    if (newPassForm) newPassForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!newPassForm.checkValidity()) { newPassForm.reportValidity(); return; }
+      var npErr = document.getElementById('newPassErr'), npOk = document.getElementById('newPassOk');
+      updatePassword(document.getElementById('newPass').value).then(function (r) {
+        if (r.error) { npErr.textContent = r.error; npErr.hidden = false; npOk.hidden = true; return; }
+        npOk.textContent = 'Password updated! You are signed in.';
+        npOk.hidden = false; npErr.hidden = true;
+        if (history.replaceState) history.replaceState(null, '', location.pathname);
+        getSession().then(function (s) { setTimeout(function () { renderAuthState(s); }, 900); });
+      });
+    });
+
     function renderAuthState(session) {
+      /* came back from the reset email: set the new password first */
+      if (isRecovery && session) { showOnly(newPassView); return; }
       if (!session) {
-        signedOut.hidden = false; signedIn.hidden = true;
+        showOnly(signedOut);
         if (list) list.innerHTML = '';
         return;
       }
-      signedOut.hidden = true; signedIn.hidden = false;
+      showOnly(signedIn);
       var meta = session.user.user_metadata;
       who.textContent = (meta && meta.full_name) ? meta.full_name : session.user.email;
       getMyBookings().then(function (rows) {
@@ -294,7 +393,10 @@
     saveBooking: saveBooking,
     getMyBookings: getMyBookings,
     getAllBookings: getAllBookings,
-    isAdmin: isAdmin
+    isAdmin: isAdmin,
+    sendPasswordReset: sendPasswordReset,
+    updatePassword: updatePassword,
+    signInWithGoogle: signInWithGoogle
   };
 
   if (document.readyState === 'loading') {

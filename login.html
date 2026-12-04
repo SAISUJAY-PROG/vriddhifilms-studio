@@ -26,6 +26,8 @@
     <p class="err" id="cfgWarn" hidden>Supabase is not configured yet — add your Project URL and anon key in <code>supabase-config.js</code> (see <code>SUPABASE_SETUP.md</code>).</p>
 
     <div id="signedOut">
+      <button class="btn ghost gbtn" id="googleBtn" type="button"><span class="gmark">G</span> Continue with Google</button>
+      <p class="ordiv"><span>or with email</span></p>
       <div class="tabs">
         <button type="button" class="tab on" data-mode="signin">Sign In</button>
         <button type="button" class="tab" data-mode="signup">Create Account</button>
@@ -34,11 +36,35 @@
         <label id="nameWrap" hidden>Full Name *<input id="authName" type="text" placeholder="Your full name" disabled></label>
         <label>Email *<input id="authEmail" type="email" required placeholder="you@example.com"></label>
         <label>Password *<input id="authPass" type="password" required minlength="6" placeholder="At least 6 characters"></label>
+        <p class="forgot" id="forgotWrap"><a href="#" id="forgotLink">Forgot password?</a></p>
         <p class="err" id="authErr" hidden></p>
         <p class="okmsg" id="authOk" hidden></p>
         <button class="btn big" id="authSubmit" type="submit">Sign In →</button>
       </form>
       <p class="muted">Your password is stored securely by Supabase Auth — the studio never sees it.</p>
+    </div>
+
+    <div id="resetView" hidden>
+      <h3>Reset your password</h3>
+      <p class="muted">Enter your account email and we will send you a link to set a new password.</p>
+      <form id="resetForm" novalidate>
+        <label>Email *<input id="resetEmail" type="email" required placeholder="you@example.com"></label>
+        <p class="err" id="resetErr" hidden></p>
+        <p class="okmsg" id="resetOk" hidden></p>
+        <button class="btn big" id="resetBtn" type="submit">Send Reset Link →</button>
+      </form>
+      <p class="muted"><a href="#" id="backToSignin">← Back to sign in</a></p>
+    </div>
+
+    <div id="newPassView" hidden>
+      <h3>Set a new password</h3>
+      <p class="muted">Choose a new password for your account.</p>
+      <form id="newPassForm" novalidate>
+        <label>New Password *<input id="newPass" type="password" required minlength="6" placeholder="At least 6 characters"></label>
+        <p class="err" id="newPassErr" hidden></p>
+        <p class="okmsg" id="newPassOk" hidden></p>
+        <button class="btn big" id="newPassBtn" type="submit">Set New Password →</button>
+      </form>
     </div>
 
     <div id="signedIn" hidden>

@@ -32,7 +32,21 @@ By default Supabase sends a confirmation email on sign-up, and login is blocked 
 
 With it off, a new account can sign in immediately. With it on, the login page tells the user to check their inbox first.
 
-## 4. Try it
+## 4. Forgot password + Google sign-in
+
+The login page has **Forgot password?** (a reset link is emailed; it returns to `login.html` to set a new password) and a **Continue with Google** button. Both return to the login page, so first allow that address:
+
+**Authentication → URL Configuration** → set **Site URL** to your deployed site (e.g. `https://vriddhifilms-studio.netlify.app`) and add the login page to **Redirect URLs**: `https://vriddhifilms-studio.netlify.app/login.html` (add your own domain too if it changes).
+
+Forgot password then works with no further setup. Google sign-in additionally needs Google's credentials:
+
+1. In [Google Cloud Console](https://console.cloud.google.com) create a project → **APIs & Services → OAuth consent screen** (External; app name "VriddhiFilms Studio"; your email as support + developer contact) → save.
+2. **Credentials → Create credentials → OAuth client ID** → Web application. Under **Authorized redirect URIs** add your Supabase callback: `https://<your-project-ref>.supabase.co/auth/v1/callback` (the Supabase Google provider page shows the exact value). Create it and copy the **Client ID** and **Client secret**.
+3. In Supabase: **Authentication → Providers → Google** → enable it, paste the Client ID + Client secret, save.
+
+Until step 3 is done, the Google button shows "Google sign-in is not switched on yet" — email sign-in and forgot password keep working.
+
+## 5. Try it
 
 1. Open `login.html` (or deploy and open `/login.html`).
 2. **Create Account** with your email + a password (6+ characters) → you are signed in.
@@ -40,7 +54,7 @@ With it off, a new account can sign in immediately. With it on, the login page t
 4. Back on the login page, **My Bookings** lists your booking.
 5. In Supabase, **Table Editor → bookings** shows the same row. Sign out and sign in again — your bookings are still there.
 
-## 5. Deploy
+## 6. Deploy
 
 Deploy exactly like the rest of the site (see `README.md`): push to GitHub and import on Vercel, or drag the folder onto Netlify Drop. `vercel.json` already serves every file, including `login.html`, `auth.js` and `supabase-config.js`. No server code and no build step.
 
